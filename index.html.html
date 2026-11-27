@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7d4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Macros">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Gym macro tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ef;--sf:#fff;--ink:#1d2a22;--mu:#66756b;--ln:#dbe3d6;--ac:#2f7d4f;--ov:#c2452d;--tr:#e4ebdf;--pro:#2f7d4f;--car:#d98a1c;--fat:#3a7bc8;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--sf:#1b261f;--ink:#e8f0e9;--mu:#93a498;--ln:#2b3a30;--ac:#5fc088;--ov:#ef7a62;--tr:#2a392f;--pro:#5fc088;--car:#f0b255;--fat:#6fa8e8;--on:#0d1a12}}
+:root[data-theme="dark"]{--bg:#121a15;--sf:#1b261f;--ink:#e8f0e9;--mu:#93a498;--ln:#2b3a30;--ac:#5fc088;--ov:#ef7a62;--tr:#2a392f;--pro:#5fc088;--car:#f0b255;--fat:#6fa8e8;--on:#0d1a12}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:16px 16px 48px}
+.date{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.date h1{font-size:18px;margin:0;font-weight:600}
+.date button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:18px;cursor:pointer}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:14px}
+.big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px}
+.big small{font-size:16px;font-weight:400;color:var(--mu);letter-spacing:0;margin-left:6px}
+.st{margin:6px 0 14px;color:var(--mu)}.st.over{color:var(--ov);font-weight:600}
+.bar{height:10px;background:var(--tr);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:5px;transition:width .3s}
+.mac{margin-top:12px}.mac div.l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.mac span{color:var(--mu)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-width:0;width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.row{display:grid;gap:8px;margin-bottom:8px}.c2{grid-template-columns:1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:1fr 90px 1fr}
+button.pri{width:100%;border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:600;padding:11px;cursor:pointer}
+.res{display:grid;gap:6px;margin:8px 0}
+.res button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;padding:9px 12px;cursor:pointer}
+.res button span{color:var(--mu);white-space:nowrap}
+.sel{background:var(--tr);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+.mh{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin:16px 0 6px}.mh span{color:var(--mu);font-weight:400;font-size:13px}
+ul{list-style:none;margin:0;padding:0;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);font-size:14px}li:last-child{border:0}
+li div{flex:1}li small{display:block;color:var(--mu)}
+li button{border:0;background:none;color:var(--mu);font-size:20px;cursor:pointer}
+.em{color:var(--mu);font-size:14px}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}
+.sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sv .btn{border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;border-radius:10px;padding:9px 12px;cursor:pointer}
+.sv .btn.pri{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.sv label.tg{display:flex;align-items:center;gap:6px;font-size:13px;margin:0}
+#svs{font-size:12px;color:var(--mu);margin-top:8px;width:100%}
+#svs.un{color:var(--car);font-weight:600}
+.note{font-size:12px;color:var(--mu);margin-top:8px}
+.link{background:none;border:0;color:var(--ov);font:inherit;font-size:13px;cursor:pointer;padding:0;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<div class="date"><button id="prev" aria-label="Previous day">‹</button><h1 id="dl"></h1><button id="next" aria-label="Next day">›</button></div>
+
+<section class="card">
+  <div class="big"><span id="tot">0</span><small>kcal eaten</small></div>
+  <div class="st" id="st"></div>
+  <div class="bar"><i id="kf" style="background:var(--ac)"></i></div>
+  <div class="mac"><div class="l"><b>Protein</b><span id="pt"></span></div><div class="bar"><i id="pf" style="background:var(--pro)"></i></div></div>
+  <div class="mac"><div class="l"><b>Carbs</b><span id="ct"></span></div><div class="bar"><i id="cf" style="background:var(--car)"></i></div></div>
+  <div class="mac"><div class="l"><b>Fat</b><span id="ft"></span></div><div class="bar"><i id="ff" style="background:var(--fat)"></i></div></div><div class="mac"><div class="l"><b>Sugar</b><span id="sgt"></span></div><div class="bar"><i id="sgf"></i></div></div><div class="mac"><div class="l"><b>Fiber</b><span id="fbt"></span></div><div class="bar"><i id="fbf"></i></div></div><div class="mac"><div class="l"><b>Water</b><span id="wtt"></span></div><div class="bar"><i id="wtf" style="background:var(--fat)"></i></div><div class="row c2" style="margin:8px 0 0"><button class="pri" id="wm" style="background:var(--tr);color:var(--ink)">- 250 ml</button><button class="pri" id="wp">+ 250 ml</button></div></div>
+</section>
+<section class="card" id="savecard">
+  <div class="sv">
+    <button class="btn pri" id="svb">Save now</button>
+    <label class="tg"><input type="checkbox" id="auto" checked> Auto-save</label>
+    <button class="btn" id="bk">Backup</button>
+    <button class="btn" id="rs">Restore</button>
+    <button class="btn" id="shr">Share today</button>
+    <button class="btn" id="cpy">Copy previous day</button>
+    <button class="btn" id="csv">Export CSV</button>
+    <select id="th" class="btn" aria-label="Theme"><option value="">Theme: auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <input type="file" id="rsf" accept=".json,application/json" hidden>
+    <div id="svs"></div>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>Add food</h2>
+  <input id="q" placeholder="Search: egg, chicken, roti, paneer…" aria-label="Search food" autocomplete="off">
+  <select id="cat" aria-label="Food category" style="margin-top:8px"><option value="">Browse by category</option></select><div class="res" id="res" style="max-height:300px;overflow:auto"></div>
+  <div id="pick" hidden>
+    <div class="sel" id="selt"></div>
+    <div class="c3 row"><div><label for="qty">Servings</label><input id="qty" type="number" min="0.05" step="0.05" value="1" inputmode="decimal"></div><div></div><div><label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div></div>
+    <div id="pch" class="sv" style="margin:0 0 10px" hidden></div>
+    <div class="sv" style="margin:0 0 10px"><button type="button" class="btn" id="favb"></button></div>
+    <button class="pri" id="addSel">Add to log</button>
+  </div>
+  <details style="margin-top:12px"><summary>Add a custom food</summary>
+    <div style="margin-top:10px">
+    <div class="row"><input id="cn" placeholder="Food name" maxlength="50" aria-label="Custom food name"></div>
+    <div class="row c4"><div><label for="ck">kcal</label><input id="ck" type="number" min="0" inputmode="decimal"></div><div><label for="cp">Protein g</label><input id="cp" type="number" min="0" inputmode="decimal"></div><div><label for="cc">Carbs g</label><input id="cc" type="number" min="0" inputmode="decimal"></div><div><label for="cf2">Fat g</label><input id="cf2" type="number" min="0" inputmode="decimal"></div></div>
+    <button class="pri" id="addCus">Save and add to log</button>
+    <div class="note">Values are for one serving. The food is saved so you can search for it again.</div></div>
+  </details>
+</section>
+
+<div id="log"></div><section class="card" style="margin-top:16px"><details><summary>Meal ideas for my targets</summary><div style="margin-top:12px"><select id="dt" aria-label="Diet type"><option value="b">Veg and non-veg</option><option value="v">Veg only</option></select><div id="plan"></div></div></details></section>
+
+<section class="card" style="margin-top:16px">
+  <details><summary>Calorie and protein calculator (my profile)</summary>
+    <div style="margin-top:12px">
+    <div class="row c2"><div><label for="sx">Sex</label><select id="sx"><option>Male</option><option>Female</option></select></div><div><label for="ag">Age</label><input id="ag" type="number" min="14" max="90" inputmode="numeric"></div></div>
+    <div class="row c2"><div><label for="ht">Height (cm)</label><input id="ht" type="number" min="120" max="230" inputmode="numeric"></div><div><label for="wt">Weight (kg)</label><input id="wt" type="number" min="30" max="250" step="0.1" inputmode="decimal"></div></div>
+    <div class="row c2"><div><label for="ac">Activity</label><select id="ac"><option value="1.375">Light (1 to 3 gym days)</option><option value="1.55">Moderate (3 to 5 gym days)</option><option value="1.725">High (6 to 7 gym days)</option></select></div><div><label for="gl">Goal</label><select id="gl"><option value="-450">Lose fat</option><option value="0">Maintain</option><option value="300">Build muscle</option></select></div></div>
+    <div class="row c2"><div><label for="tw">Target weight (kg)</label><input id="tw" type="number" min="30" max="250" step="0.1" inputmode="decimal"></div><div><label for="td">Target date</label><input id="td" type="date"></div></div><div class="note">Optional daily targets. Leave blank to use the automatic value.</div><div class="row c4"><div><label for="ok">kcal</label><input id="ok" type="number" min="0" inputmode="numeric"></div><div><label for="op">Protein g</label><input id="op" type="number" min="0" inputmode="numeric"></div><div><label for="oc">Carbs g</label><input id="oc" type="number" min="0" inputmode="numeric"></div><div><label for="of">Fat g</label><input id="of" type="number" min="0" inputmode="numeric"></div></div><div class="row" style="grid-template-columns:repeat(3,1fr)"><div><label for="os">Sugar limit g</label><input id="os" type="number" min="0" inputmode="numeric"></div><div><label for="ob">Fiber g</label><input id="ob" type="number" min="0" inputmode="numeric"></div><div><label for="ow">Water L</label><input id="ow" type="number" min="0" step="0.1" inputmode="decimal"></div></div><div class="note" id="tn"></div><div id="calc" class="sel" style="margin-top:8px;line-height:1.7"></div>
+    <div class="note">Targets: protein 1.8 g per kg, fat 25% of calories, carbs the rest. These are estimates, not medical advice.</div>
+    </div>
+  </details>
+</section>
+<section class="card"><b>Exercise</b>
+  <div class="row c2" style="margin-top:8px"><div><label for="exs">Activity</label><select id="exs"><option value="130|Walking, 30 min">Walking, 30 min</option><option value="300|Running, 30 min">Running, 30 min</option><option value="250|Gym weights, 45 min">Gym weights, 45 min</option><option value="220|Cycling, 30 min">Cycling, 30 min</option><option value="250|Swimming, 30 min">Swimming, 30 min</option><option value="100|Yoga, 30 min">Yoga, 30 min</option><option value="280|Football or cricket, 45 min">Football or cricket, 45 min</option><option value="|Other">Other</option></select></div><div><label for="exk">kcal burned</label><input id="exk" type="number" min="1" max="3000" inputmode="numeric"></div></div>
+  <button class="pri" id="exb">Add exercise</button><div id="exl"></div><div class="note">Calories burned are added to the day's calorie allowance. Values are estimates for an average adult.</div>
+</section>
+<section class="card"><b>Fasting timer</b>
+  <div class="row c2" style="margin-top:8px"><div><label for="fg">Fasting goal</label><select id="fg"><option value="12">12 hours</option><option value="14">14 hours</option><option value="16" selected>16 hours</option><option value="18">18 hours</option><option value="20">20 hours</option></select></div><div style="align-self:end"><button class="pri" id="fb">Start fast</button></div></div>
+  <div class="bar"><i id="ff2" style="background:var(--ac)"></i></div><div id="ft2" class="note"></div>
+</section>
+<section class="card"><b>Progress</b>
+  <div class="sv" style="margin:8px 0"><select id="pr" aria-label="Range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+  <div id="sm" class="note" style="margin:0 0 8px"></div>
+  <div class="note">Calories per day (dashed line = target)</div><svg id="c1" viewBox="0 0 320 130" width="100%" role="img" aria-label="Calories chart"></svg>
+  <div class="note">Protein per day</div><svg id="c2" viewBox="0 0 320 130" width="100%" role="img" aria-label="Protein chart"></svg>
+</section>
+<section class="card"><b>Weight</b>
+  <div class="row c2" style="margin-top:8px"><div><label for="wi">Weight (kg)</label><input id="wi" type="number" min="30" max="250" step="0.1" inputmode="decimal"></div><div style="align-self:end"><button class="btn pri" id="wb" style="width:100%;border:0;border-radius:10px;padding:11px;background:var(--ac);color:var(--on);font:inherit;font-weight:600;cursor:pointer">Log weight</button></div></div>
+  <div id="ws" class="note"></div><svg id="c3" viewBox="0 0 320 130" width="100%" role="img" aria-label="Weight chart"></svg>
+</section>
+<p class="note">Your data stays on this device. Tap Backup now and then to keep a copy safe. To use it like an app, open this page in Safari (iPhone) or Chrome (Android) and choose Add to Home Screen.</p>
+<section class="card"><details><summary>About this app</summary><div class="note" style="line-height:1.8;font-size:14px">App name: My Food and Calorie Tracker<br>Developed by: Sujibin<br>Version: 1.4<br>Purpose: Food, calorie, nutrition and weight tracking<br>Nutrition values are estimates, not medical advice.</div></details></section><button class="link" id="reset">Delete all my data</button>
+</main>
+<script>
+var KEY="gym-macro-v1",MEALS=["Breakfast","Lunch","Dinner","Snack"];
+// [name, serving, kcal, protein, carbs, fat] values are approximate
+var OLD=[
+["Egg, whole","1 egg",70,6,.5,5],["Egg white","1 white",17,3.6,.2,.1],["Chicken breast, cooked","100 g",165,31,0,3.6],
+["Fish, cooked (rohu/seer)","100 g",140,22,0,5],["Paneer","100 g",265,18,1.2,21],["Tofu","100 g",80,8,2,5],
+["Curd","1 bowl (150 g)",95,5,7,5],["Milk, toned","1 glass (250 ml)",150,8,12,8],["Buttermilk","1 glass",40,2,3,1.5],
+["Whey protein","1 scoop (30 g)",120,24,3,1.5],["Soya chunks, dry","30 g",104,16,10,.3],["Cheese slice","1 slice",70,4,1,6],
+["Rice, cooked","1 cup (150 g)",195,4,43,.4],["Roti / chapati","1 medium",100,3,18,2],["Brown bread","1 slice",80,3,14,1],
+["Dosa, plain","1 dosa",130,3,22,3.5],["Idli","1 idli",40,1.5,8,.2],["Poha","1 plate",250,5,45,6],["Upma","1 plate",230,5,35,8],
+["Oats, dry","40 g",150,5,27,3],["Dal, cooked","1 katori (150 g)",150,9,22,2.5],["Rajma, cooked","1 katori",170,9,28,1.5],
+["Chana, cooked","1 katori (100 g)",165,9,27,2.6],["Sprouts","1 bowl (100 g)",100,7,18,.6],["Sambar","1 katori",80,4,12,2],
+["Potato, boiled","1 medium",130,3,30,.2],["Sweet potato","100 g",90,2,21,.1],["Vegetable salad","1 bowl",40,2,8,.3],
+["Banana","1 medium",105,1.3,27,.4],["Apple","1 medium",95,.5,25,.3],["Dates","2 dates",45,.4,12,0],
+["Peanuts","30 g",170,7.5,5,14],["Almonds","10 nuts",70,2.5,2.5,6],["Peanut butter","1 tbsp",95,4,3,8],
+["Ghee","1 tsp",45,0,0,5],["Cooking oil","1 tsp",40,0,0,4.5],["Sugar","1 tsp",20,0,5,0],
+["Tea with milk and sugar","1 cup",50,1,8,1.5],["Beetroot juice","1 glass",100,2,22,.3],["Coconut water","1 glass",45,.5,10,.2],
+["Chicken biryani","1 plate",450,22,55,15],["Samosa","1 piece",260,4,24,17],["Pizza","1 slice",285,12,36,10]];
+var DB=`@South Indian tiffin
+Idli|1 (40 g)|58|2|12|.2|.1|.5
+Dosa, plain|1 (80 g)|135|3|22|3.5|.5|1
+Masala dosa|1 with potato|250|5|36|9|2|2.5
+Egg dosa|1 dosa + 1 egg|215|9|22|9|.5|1
+Rava dosa|1|150|3|24|5|.5|1
+Pesarattu (moong dosa)|1|140|7|20|3.5|1|3
+Uttapam|1 medium|180|5|28|5|2|2
+Medu vada|1 (45 g)|140|4|13|8|.3|1.5
+Sambar vada|1 in sambar|190|6|20|9|2|2.5
+Upma|1 plate (200 g)|230|5|34|8|2|2.5
+Pongal|1 plate (200 g)|250|6|38|8|1|2
+Poha|1 plate (150 g)|250|5|45|6|3|2.5
+Appam|1|120|2|24|1.5|1|.5
+Idiyappam|2 pieces|130|3|28|.5|.5|1
+Puttu|1 cup (100 g)|160|3|33|1.5|.5|1.5
+Parotta (Kerala)|1 (80 g)|300|6|38|13|1|1.5
+@Breads and rotis
+Chapati / roti|1 medium (40 g)|105|3|18|2.5|.3|2.5
+Phulka (no oil)|1|85|3|17|.5|.2|2
+Chapati with ghee|1 + 1 tsp ghee|150|3|18|7|.3|2.5
+Paratha, plain|1 (70 g)|220|4|30|9|.5|2.5
+Aloo paratha|1 (100 g)|280|6|38|11|1|3
+Paneer paratha|1|320|10|34|15|1|3
+Naan|1 (90 g)|260|8|45|5|3|2
+Puri|1 (30 g)|105|1.5|13|6|.2|.7
+Bhatura|1|300|7|38|14|1|2
+Kulcha|1|220|6|38|4|2|1.5
+Bajra roti|1|120|3.5|22|2|.2|3
+Jowar roti|1|110|3|23|1|.2|2.5
+Ragi roti|1|110|3|22|1|.2|3
+Bread, white|1 slice|75|2.5|14|1|1.5|.7
+Bread, brown|1 slice|80|3.5|14|1|1.5|2
+@Rice and biryani
+Rice, white cooked|1 cup (150 g)|195|4|43|.4|0|.6
+Rice, brown cooked|1 cup|215|5|45|1.8|0|3.5
+Jeera rice|1 cup|230|4|42|5|.3|1
+Curd rice|1 cup|230|6|35|7|3|.8
+Lemon rice|1 cup|240|4|40|7|.5|1.5
+Tamarind rice|1 cup|260|4|42|8|3|1.5
+Tomato rice|1 cup|230|4|40|6|2|1.5
+Coconut rice|1 cup|280|4|40|11|1|2
+Veg pulao|1 cup|250|5|40|7|2|2.5
+Veg fried rice|1 cup|250|5|40|8|2|2
+Egg fried rice|1 cup|290|10|40|10|1.5|1.5
+Chicken fried rice|1 cup|320|16|40|10|1.5|1.5
+Khichdi|1 cup|220|8|36|4|1|3
+Chicken biryani|1 plate (300 g)|480|25|58|16|2|2
+Mutton biryani|1 plate|560|26|58|24|2|2
+Veg biryani|1 plate|400|9|62|13|3|4
+Egg biryani|1 plate|450|18|60|15|2|2
+@Dal, curries and gravies
+Dal, cooked|1 katori (150 g)|150|9|22|3|1.5|4
+Dal tadka|1 katori|190|9|22|7|1.5|4
+Sambar|1 katori|85|4|12|2.5|3|3
+Rasam|1 katori|45|1.5|8|1|2|1
+Rajma curry|1 katori|190|9|27|5|2|7
+Chole (chana masala)|1 katori|210|9|28|7|3|7
+Palak paneer|1 katori|240|11|8|18|3|3
+Paneer butter masala|1 katori|320|12|11|26|6|2
+Kadai paneer|1 katori|280|13|10|21|4|2.5
+Aloo gobi|1 katori|140|3|17|7|3|3
+Mixed veg curry|1 katori|120|3|13|6|4|3.5
+Bhindi fry|1 katori|120|3|10|8|3|3.5
+Baingan bharta|1 katori|110|2|10|7|4|4
+Egg curry|1 katori (2 eggs)|240|13|7|18|3|1.5
+Chicken curry|1 katori (150 g chicken)|280|27|6|16|2|1.5
+Butter chicken|1 katori|350|24|10|24|5|1.5
+Chicken 65|100 g|290|20|10|18|1|.7
+Tandoori chicken|1 leg (150 g)|260|30|4|13|1|.5
+Chicken tikka|100 g|180|25|3|7|1|.5
+Mutton curry|1 katori|320|24|6|22|2|1.5
+Fish curry|1 katori (100 g fish)|200|18|6|12|2|1
+Fish fry|1 piece (100 g)|220|20|8|12|.5|.5
+Prawn masala|1 katori|180|19|6|9|2|1
+@Meat, fish and eggs (plain)
+Chicken breast, cooked|100 g|165|31|0|3.6|0|0
+Chicken thigh, cooked|100 g|210|26|0|11|0|0
+Mutton, cooked lean|100 g|235|25|0|15|0|0
+Fish, rohu or katla|100 g|140|22|0|5|0|0
+Sardine (mathi)|100 g|210|25|0|12|0|0
+Tuna, canned in water|100 g|110|25|0|1|0|0
+Prawns, cooked|100 g|100|21|1|1|0|0
+Egg, boiled|1 large|75|6.3|.5|5|.4|0
+Egg white|1|17|3.6|.2|.1|.2|0
+Egg, fried|1|95|6|.5|7|.4|0
+Omelette (2 eggs)|1 with 1 tsp oil|200|13|1|16|1|0
+Masala omelette (3 eggs)|1|280|19|3|21|2|.5
+Egg bhurji|2 eggs|200|13|4|14|2|1
+@Milk, curd and protein
+Milk, toned|1 glass (250 ml)|150|8|12|8|12|0
+Milk, double toned|1 glass|125|8|12|5|12|0
+Milk, full cream|1 glass|165|8|12|9|12|0
+Curd|1 bowl (150 g)|95|5|7|5|5|0
+Greek yogurt, plain|1 cup (170 g)|100|17|6|.7|4|0
+Buttermilk|1 glass (200 ml)|40|2|3|1.5|3|0
+Lassi, sweet|1 glass (250 ml)|220|6|36|6|34|0
+Paneer|100 g|265|18|1.2|21|1|0
+Tofu|100 g|80|8|2|5|.5|1
+Cheese slice|1|70|4|1|6|.5|0
+Whey protein|1 scoop (30 g)|120|24|3|1.5|2|0
+Soya chunks, dry|30 g|104|16|10|.3|.5|4
+Soya milk|1 glass|100|7|8|4|5|1
+@Snacks and street food
+Samosa|1 (80 g)|260|4|24|17|1|2
+Bajji (onion or chilli)|2 pieces|190|4|18|11|1|2.5
+Pakora|4 pieces|200|5|18|12|1|2
+Vada pav|1|300|7|40|12|3|3
+Pani puri|6 pieces|200|3|30|8|3|2
+Bhel puri|1 plate|250|6|38|9|6|3
+Sundal (chickpea)|1 bowl (100 g)|170|9|25|4|3|7
+Sprouts chaat|1 bowl|130|8|20|2|3|5
+Roasted chana|30 g|110|6|18|2|1|5
+Makhana, roasted|1 cup (30 g)|110|4|23|.3|0|2
+Murukku|30 g|150|2|18|8|0|1
+Dhokla|2 pieces|130|5|20|3|3|2
+Pizza, veg|1 slice|270|11|34|10|3|2
+French fries|100 g|310|3.5|41|15|.5|3.8
+Egg roll|1|380|14|40|18|3|2
+Chicken shawarma|1 roll|450|25|40|20|4|2
+@Sweets and drinks
+Tea with milk and sugar|1 cup|50|1|8|1.5|8|0
+Black coffee|1 cup|3|0|0|0|0|0
+Coffee with milk and sugar|1 cup|70|2|9|2.5|9|0
+Sugar|1 tsp|20|0|5|0|5|0
+Jaggery|10 g|38|0|9.7|0|9|0
+Honey|1 tsp|21|0|6|0|6|0
+Gulab jamun|1 piece|150|2|22|6|18|.2
+Jalebi|1 piece|150|1|25|6|18|0
+Rasgulla|1 piece|120|3|25|1|22|0
+Kheer / payasam|1 katori|230|6|35|7|25|.3
+Ice cream|1 scoop|140|2.5|16|7|14|.5
+Coconut water|1 glass|45|.5|10|.2|9|1
+Beetroot juice|1 glass|100|2|22|.3|18|1
+Orange juice|1 glass|110|1.7|26|.5|21|.5
+Cola|1 can (330 ml)|140|0|35|0|35|0
+@Fruits
+Banana|1 medium|105|1.3|27|.4|14|3
+Apple|1 medium|95|.5|25|.3|19|4
+Orange|1|65|1.3|16|.2|12|3
+Mango|1 cup|100|1.4|25|.6|23|2.6
+Papaya|1 cup|60|.9|15|.2|11|2.5
+Guava|1 medium|68|2.6|14|.9|9|5.4
+Watermelon|1 cup|45|.9|11|.2|9|.6
+Grapes|1 cup|105|1|27|.2|23|1.4
+Pomegranate|1 cup seeds|140|3|32|2|24|7
+Pineapple|1 cup|80|.9|22|.2|16|2.3
+Sapota (chikoo)|1 medium|85|.5|20|1.5|14|5
+Dates|2 dates|45|.4|12|0|10|1.3
+@Vegetables
+Mixed veg salad|1 bowl|40|2|8|.3|4|3
+Cucumber|1 medium|30|1|7|.2|3|1
+Tomato|1 medium|22|1|5|.2|3|1.5
+Carrot|1 medium|25|.6|6|.1|3|1.7
+Onion|1 medium|45|1|10|.1|4|1.9
+Spinach, cooked|1 cup|40|5|7|.5|1|4
+Broccoli|1 cup|55|3.7|11|.6|2.2|5
+Cauliflower|1 cup|30|2|6|.3|2|2.5
+Cabbage|1 cup|25|1.3|6|.1|3.4|2
+Green beans, cooked|1 cup|45|2.4|10|.4|2|4
+Brinjal, cooked|1 cup|35|1|9|.2|3|2.5
+Beetroot|1 medium|40|1.5|9|.1|7|2
+Potato, boiled|1 medium|130|3|30|.2|1.5|3
+Sweet potato|100 g|90|2|21|.1|6|3
+Sweet corn, boiled|1 cup|130|5|29|2|6|3.5
+@Nuts, seeds and fats
+Almonds|10 nuts (12 g)|70|2.5|2.5|6|.5|1.5
+Cashews|10 nuts (15 g)|85|2.7|5|7|1|.5
+Walnuts|4 halves (15 g)|100|2.3|2|10|.4|1
+Pistachios|15 nuts|68|2.5|3.3|5.5|.9|1.4
+Peanuts, roasted|30 g|170|7.5|5|14|1|2.5
+Peanut butter|1 tbsp|95|4|3|8|1|1
+Chia or flax seeds|1 tbsp|50|2|3|3.5|0|3.5
+Coconut, fresh|30 g|105|1|5|10|1|2.7
+Ghee|1 tsp|45|0|0|5|0|0
+Butter|1 tsp|36|0|0|4|0|0
+Cooking oil|1 tsp|40|0|0|4.5|0|0
+@Grains and pulses
+Oats, dry|40 g|150|5|27|3|.5|4
+Cornflakes|30 g|110|2|25|.2|3|.8
+Quinoa, cooked|1 cup|220|8|39|3.5|1|5
+Wheat flour (atta)|30 g|105|3.5|22|.6|.3|3
+Toor dal, raw|50 g|170|11|30|.8|1|7
+Moong dal, raw|50 g|170|12|30|.6|1|8
+Chana dal, raw|50 g|180|10|30|3|2|8
+Chickpeas, boiled|100 g|165|9|27|2.6|5|7.6
+Rajma, boiled|100 g|125|8.7|22|.5|2|6.4
+@Grilled and tandoori
+Grilled chicken breast|150 g|248|46|0|5.4|0|0|110|125|1.5
+Chicken grill (quarter, skin on)|250 g|470|45|2|31|0|0|600|180|9
+Chicken tikka kebab|6 pieces (150 g)|270|35|5|12|2|1|700|110|3
+Chicken malai tikka|6 pieces (150 g)|320|32|5|19|2|.5|650|120|8
+Chicken seekh kebab|2 sticks (120 g)|260|24|6|16|1|1|650|100|5
+Chicken lollipop|4 pieces|380|22|20|23|1|1|750|90|5
+Chicken wings, fried|4 wings|430|32|12|28|0|0|850|130|8
+Chicken leg, roasted|1 (150 g)|330|34|0|20|0|0|120|150|5
+Chicken barbecue|150 g|280|32|8|13|6|.5|800|110|3.5
+Chicken roast (masala)|150 g|300|30|6|17|2|1|750|110|4.5
+Mutton seekh kebab|2 sticks|330|22|6|24|1|1|700|95|10
+Mutton grill|150 g|350|33|2|24|0|0|300|130|11
+Fish tikka|100 g|170|22|3|8|1|.5|500|60|1.8
+Grilled fish|150 g|210|33|0|8|0|0|150|85|2
+Paneer tikka|100 g|240|14|6|18|2|1|500|45|11
+@Meat and seafood
+Mutton sukka|1 katori|300|24|5|20|1|1.5|550|90|8
+Mutton chops, fried|2 pieces|380|26|5|28|0|0|420|110|11
+Mutton keema|1 katori|330|25|5|23|1|1|520|95|9
+Beef fry (Kerala style)|100 g|250|25|4|15|1|1|480|80|6
+Beef biryani|1 plate (300 g)|550|26|58|22|2|2|1000|75|8
+Beef steak|150 g|380|38|0|24|0|0|100|110|10
+Beef kebab|2 pieces|300|24|6|20|1|1|600|85|8
+Salmon, grilled|100 g|206|22|0|12|0|0|60|63|2.5
+Prawn fry|100 g|220|20|10|11|1|.5|600|150|2
+Squid, fried|100 g|175|15|8|9|0|0|260|230|2.4
+Crab, cooked|100 g|97|19|0|1.5|0|0|400|78|.2
+Crab curry|1 katori|220|18|8|13|2|1|700|90|4
+Fish biryani|1 plate|500|22|60|17|2|2|900|50|4
+Egg, scrambled|2 eggs|200|13|2|15|1|0|340|370|5
+@Fast food and burgers
+Chicken burger|1|430|24|40|20|6|2|900|55|4
+Beef burger|1|480|26|38|24|6|2|850|75|9
+Veg burger|1|350|12|44|14|6|3|700|10|3
+Cheese burger|1|500|27|40|26|7|2|1100|80|11
+Double burger (beef, cheese)|1|750|45|40|45|8|2|1300|140|20
+Chicken sandwich|1|380|22|36|16|5|2|800|50|3
+Club sandwich|1|550|30|40|28|5|3|1200|70|8
+Submarine, veg|6 inch|300|12|47|6|8|4|700|10|1.5
+Hot dog|1|290|10|24|17|4|1|700|45|6
+Chicken popcorn|10 pieces|300|16|18|18|0|1|650|45|3.5
+Chicken nuggets|6 pieces|280|14|17|18|0|1|540|40|3
+Fried chicken|1 piece (110 g)|320|23|10|21|0|.5|700|110|5
+Pizza, chicken|1 slice|300|14|33|12|3|2|650|35|5
+Pizza, cheese|1 slice|285|12|36|10|3|2|640|18|4.5
+Garlic bread|2 slices|250|6|30|12|2|2|450|10|5
+Pasta, white sauce|1 plate|450|14|55|19|6|3|700|35|9
+Pasta, red sauce|1 plate|380|12|60|10|9|4|700|5|2
+Mac and cheese|1 cup|390|15|44|17|7|1.5|750|40|9
+Nachos with cheese|1 plate|550|12|58|30|3|5|850|25|9
+Tacos|1 taco|210|9|21|10|2|3|420|25|4
+Burrito|1|480|20|55|19|3|8|1000|40|7
+Quesadilla|1|470|22|36|26|2|3|900|70|12
+@Rolls and wraps
+Beef shawarma|1 roll|480|27|40|22|4|2|950|70|8
+Chicken shawarma plate (with rice)|1 plate|650|35|70|23|5|4|1100|90|6
+Falafel wrap|1|500|17|58|23|5|8|900|0|3.5
+Chicken wrap|1|420|26|40|17|4|3|850|55|4
+Chicken roll|1|400|20|38|18|3|2|800|50|4
+Kathi roll, paneer|1|450|16|45|23|3|3|800|30|9
+Kathi roll, chicken|1|430|22|42|19|3|2|850|60|5
+Frankie, veg|1|330|8|47|13|4|4|700|5|3
+Paneer wrap|1|440|17|45|22|4|3|800|35|9
+Chicken tortilla wrap|1|430|25|42|17|3|3|880|55|4
+@Noodles and Chinese
+Noodles, veg|1 plate|380|9|58|12|4|3|900|0|2
+Chicken noodles|1 plate|430|19|55|14|4|3|950|45|3
+Egg noodles|1 plate|420|15|56|15|3|3|900|120|3.5
+Hakka noodles|1 plate|390|9|60|12|4|3|900|0|2
+Schezwan noodles|1 plate|420|10|60|15|5|3|1100|0|2.5
+Schezwan fried rice|1 cup|310|7|45|11|2|2|900|0|2
+Gobi Manchurian|1 plate|320|6|32|18|9|3|950|0|2.5
+Chilli chicken|1 plate|380|28|18|22|6|1|1000|95|5
+Chilli paneer|1 plate|360|16|18|25|6|2|850|40|11
+Chicken sweet corn soup|1 bowl|120|7|16|3|4|1|800|15|1
+@More Indian street food
+Poori (fried puri)|1 (30 g)|105|1.5|13|6|.2|.7|90|0|1.5
+Sev puri|6 pieces|300|6|36|15|4|3|450|0|3
+Dahi puri|6 pieces|280|7|36|12|6|3|500|10|3
+Ragda puri|1 plate|300|10|42|10|5|6|500|0|2
+Masala puri|1 plate|320|8|40|14|4|5|550|0|3
+Pav bhaji|1 plate (2 pav)|450|10|60|18|8|7|900|25|8
+Dabeli|1|280|6|42|10|8|3|500|0|2
+Kachori|1|240|5|27|13|1|2|300|0|3
+Bread pakora|1 piece|190|5|22|9|1|1.5|300|0|1.5
+Bonda (aloo)|2 pieces|220|4|24|12|1|2|300|0|2
+Aloo tikki|2 pieces|220|4|30|10|1|3|350|0|1.5
+Chole bhature|1 plate|600|16|75|27|6|9|700|0|6
+Chole kulche|1 plate|450|14|68|14|5|9|650|0|3
+Momos, chicken steamed|6 pieces|250|14|32|7|1|2|550|40|2
+Momos, veg steamed|6 pieces|210|6|34|5|2|3|450|0|1
+Momos, chicken fried|6 pieces|340|14|34|16|1|2|600|40|4
+Kothu parotta, egg|1 plate|600|20|65|28|3|3|1000|220|8
+Kothu parotta, chicken|1 plate|650|30|65|28|3|3|1100|90|8
+Kara pori (spicy puffed rice)|1 bowl (40 g)|160|3|33|2|1|1|300|0|.5
+Masala corn|1 cup|180|5|28|7|5|3.5|350|0|3
+Mushroom 65|1 plate|280|6|25|17|2|2|650|0|2.5
+Gobi 65|1 plate|280|5|25|17|2|3|700|0|2.5
+Chicken 555|1 plate|330|22|14|20|1|1|800|85|4
+Kalakki (soft egg)|1 egg|100|6|.5|7|.4|0|100|185|2
+Onion dosa|1|160|4|24|5|1|1.5|250|0|1
+Paniyaram|4 pieces|180|4|30|5|1|2|250|0|1.5
+@Desserts and bakery
+Waffle, plain|1 (75 g)|220|6|26|11|4|1|400|50|2
+Belgian waffle|1 large|410|9|50|20|10|2|550|60|8
+Chocolate waffle|1|400|7|52|19|20|2|450|45|7
+Pancake|2 large|250|7|38|8|8|1.5|500|50|2
+Chocolate pancake|2|340|7|48|14|20|2|450|50|5
+Chocolate ice cream|1 scoop|150|2.5|19|8|17|1|50|25|5
+Vanilla ice cream|1 scoop|140|2.5|16|7|14|0|50|30|4.5
+Brownie|1 piece (60 g)|250|3|32|13|22|2|150|35|5
+Chocolate cake|1 slice|370|5|50|17|35|2|320|55|5
+Cheesecake|1 slice|400|7|32|28|24|.5|380|100|14
+Donut, glazed|1|260|3|31|14|13|1|290|20|6
+Muffin, chocolate chip|1|420|5|58|19|34|2|380|45|6
+Cookie|1 (30 g)|150|2|20|7|11|.5|110|10|3
+Laddu, motichoor|1|190|2|25|10|18|.5|40|10|4
+Halwa, carrot|1 katori|290|5|35|15|28|2|90|35|8
+Kulfi|1|180|4|20|9|18|0|60|25|5
+Falooda|1 glass|350|7|60|9|45|1|90|25|5
+Caramel pudding|1 cup|200|5|34|5|32|0|130|60|3
+Rasmalai|1 piece|180|5|22|8|19|0|60|30|4
+@More drinks
+Water|1 glass|0|0|0|0|0|0|0|0|0
+Tea with milk, no sugar|1 cup|30|1|3|1.5|3|0|20|5|1
+Green tea|1 cup|2|0|0|0|0|0|2|0|0
+Fresh lime juice, sweet|1 glass|80|0|20|0|18|0|10|0|0
+Apple juice|1 glass|115|.3|28|.3|24|.5|10|0|0
+Mango juice|1 glass|140|.5|35|.3|33|.5|15|0|0
+Chocolate milkshake|1 glass (300 ml)|350|9|50|13|45|1|200|40|8
+Banana shake|1 glass|250|8|42|6|32|2|120|20|4
+Protein shake (whey in water)|1 shake|130|25|4|2|2|0|150|50|1
+Energy drink|1 can (250 ml)|110|0|28|0|27|0|200|0|0
+Cold coffee|1 glass|220|6|32|8|30|0|120|25|5
+@Fitness foods
+Protein bar|1 bar (60 g)|210|20|22|7|5|3|180|10|3
+Overnight oats with milk|1 cup|300|12|42|9|10|5|100|10|3
+Chicken rice bowl|1 bowl|480|40|55|9|2|2|500|90|2
+Muesli|50 g|190|5|36|3|10|4|50|0|.5
+@More fruits
+Jujube / ber (ilanthapazham, elanthapalam)|100 g|79|1.2|20|.2|10|3
+Custard apple (seethapazham, sitaphal)|1 medium (150 g)|140|2.5|35|.5|26|5
+Jackfruit, ripe (palapazham)|1 cup (165 g)|155|2.8|40|.5|32|3.5
+Palmyra fruit (nungu, nongu, ice apple)|3 pieces (100 g)|44|1|10|.1|7|3
+Star fruit (carambola)|1 medium|30|1|7|.3|4|2.8
+Amla (nellikai, Indian gooseberry)|100 g|44|.9|10|.6|4|4.3
+Jamun (naval pazham, black plum)|100 g|62|.7|14|.2|10|.9
+Lychee|10 fruits (100 g)|66|.8|17|.4|15|1.3
+Mangosteen|100 g|73|.4|18|.6|16|1.8
+Dragon fruit (pitaya)|1 cup (170 g)|102|2|22|0|13|5
+Kiwi|1 medium|42|.8|10|.4|6|2.1
+Strawberries|1 cup (150 g)|48|1|11|.4|7|3
+Blueberries|1 cup|85|1.1|21|.5|15|3.6
+Raspberries|1 cup|64|1.5|15|.8|5|8
+Blackberries|1 cup|62|2|14|.7|7|7.6
+Mulberries|1 cup|60|2|14|.6|11|2.4
+Cherries|1 cup (150 g)|95|1.6|24|.3|20|3.2
+Peach|1 medium|59|1.4|14|.4|13|2.3
+Plum|1 medium|30|.5|8|.2|7|.9
+Pear|1 medium|100|.6|27|.2|17|5.5
+Apricot, fresh|3 fruits|50|1.4|12|.4|9|2
+Apricot, dried|5 pieces|80|1|21|.2|17|2.5
+Fig, fresh|2 medium|75|.8|19|.3|16|2.9
+Fig, dried (anjeer)|2 pieces|75|1|19|.3|16|3
+Raisins|1 tbsp (15 g)|45|.5|12|0|9|.5
+Prunes|3 pieces|70|.6|19|.1|11|2
+Muskmelon (cantaloupe)|1 cup (160 g)|55|1.4|13|.3|12|1.4
+Honeydew melon|1 cup|60|1|15|.2|14|1.4
+Sweet lime (mosambi)|1 medium|45|.8|11|.2|8|2
+Kinnow / tangerine|1 medium|50|.8|13|.3|9|1.8
+Grapefruit|half|52|1|13|.2|9|2
+Pomelo|100 g|38|.8|10|0|7|1
+Lemon|1 whole|20|.6|6|.2|1.5|1.6
+Avocado|half (100 g)|160|2|9|15|.7|7
+Passion fruit|2 fruits|35|2|8|.3|5|5
+Persimmon|1 medium|118|1|31|.3|21|6
+Soursop (mullu sitaphal)|100 g|66|1|17|.3|13|3.3
+Tamarind pulp|1 tbsp (15 g)|36|.4|9|.1|8|.9
+Banana, red or nendran|1 medium|120|1.4|31|.4|16|3
+Plantain / raw banana (vazhakkai), cooked|100 g|120|1.2|32|.3|16|2.3
+Fruit salad|1 bowl|90|1|22|.3|17|3
+@More vegetables
+Drumstick (murungakkai)|100 g|37|2.1|8.5|.2|3|3.2
+Drumstick leaves (murungai keerai)|100 g|64|9|8|1.4|0|2
+Ridge gourd (peerkangai)|100 g|20|.5|4.4|.2|2|.5
+Bitter gourd (pavakkai)|100 g|17|1|3.7|.2|1|2.8
+Bottle gourd (sorakkai)|100 g|14|.6|3.4|.1|2|.5
+Snake gourd (pudalangai)|100 g|18|.5|3.3|.3|1|1
+Ash gourd (poosanikai)|100 g|13|.4|3|.2|1.5|.8
+Chow chow (chayote)|100 g|19|.8|4.5|.1|1.7|1.7
+Pumpkin|100 g|26|1|6.5|.1|2.8|.5
+Yam (senai kizhangu), cooked|100 g|118|1.5|28|.2|.5|4
+Colocasia (arbi), cooked|100 g|112|1.5|26|.2|.5|4
+Green peas|1 cup (160 g)|120|8|21|.5|8|7
+Capsicum|1 medium|25|1|6|.2|3|2
+Radish|1 cup|19|.8|4|.1|2.2|1.9
+Turnip|100 g|28|.9|6.4|.1|3.8|1.8
+Mushroom|1 cup (70 g)|15|2|2|.2|1|.7
+Lettuce|1 cup|8|.6|1.5|.1|.8|.7
+Spinach, raw (keerai)|1 cup|7|.9|1|.1|.1|.7
+@Regional and exotic fruits
+Lime|1 fruit|20|.5|7|.1|1.1|1.9
+Cranberries|1 cup|46|.4|12|.1|4|3.6
+Wood apple (vilampazham)|100 g|134|7|18|3.7|8|5
+Bael|100 g|137|1.8|32|.3|6|3
+Karonda|100 g|42|.4|9|.5|4|1.5
+Kokum, fresh|100 g|93|1.9|20|.9|8|3
+Rose apple (jamrul)|100 g|25|.6|5.7|.3|5|1
+Water apple (wax jambu)|100 g|25|.6|5.7|.3|5|1
+Raw mango|100 g|60|.8|15|.4|14|1.6
+Rambutan|100 g|75|.9|18|.2|14|1
+Durian|100 g|147|1.5|27|5|15|3.8
+Longan|100 g|60|1.3|15|.1|14|1.1
+Salak (snake fruit)|100 g|82|.8|20|.1|13|2
+Breadfruit|100 g|103|1.1|27|.2|11|4.9
+Cherimoya|100 g|75|1.6|18|.7|13|3
+Feijoa|100 g|55|1|13|.6|8|6.4
+Kiwano (horned melon)|100 g|44|1.8|8|1.3|1|1
+Kumquat|100 g|71|2|16|.9|9|6.5
+Ackee|100 g|151|2.9|.8|15.2|0|2.7
+Star apple|100 g|67|1|16|.4|11|3
+Sugar apple (sharifa)|100 g|94|2.1|24|.3|19|4.4
+@Pork and processed meat
+Pork chop, grilled|100 g|230|27|0|13|0|0
+Pork fry (Kerala style)|100 g|300|22|4|22|1|.5
+Pork curry|1 katori|320|22|6|23|2|1
+Bacon|2 slices|90|6|0|7|0|0
+Ham|2 slices|60|9|1|2|.5|0
+Chicken sausage|1 piece|110|7|2|8|.5|0
+@Kerala and Tamil dishes
+Karimeen pollichathu|1 fish|350|30|6|23|2|1
+Vegetable stew|1 katori|140|3|14|8|4|3
+Chicken stew|1 katori|230|20|10|13|3|2
+Egg roast|2 eggs|260|13|8|20|4|2
+Avial|1 katori|150|3|12|10|3|4
+Thoran|1 katori|110|3|9|7|3|3
+Poriyal (beans or cabbage)|1 katori|100|3|9|6|3|3
+Kootu|1 katori|120|6|14|4|3|4
+Keerai masiyal|1 katori|90|5|9|3|1|3
+Vathal kuzhambu|1 katori|130|3|18|5|6|2
+Sambar rice|1 cup|280|8|45|7|3|4
+Chettinad chicken|1 katori|320|28|7|20|3|2
+Parotta salna|1 katori|150|6|10|9|3|2
+Coconut chutney|2 tbsp|50|1|3|4|1|1.5
+Idli podi with oil|1 tbsp + 1 tsp oil|70|2|7|4|.5|1.5
+@Andhra, Karnataka and Hyderabadi
+Bisi bele bath|1 plate|320|9|50|9|3|5
+Ragi mudde (ragi kali)|1 ball (150 g)|200|5|43|.8|1|4
+Neer dosa|1|90|2|18|1|0|.5
+Akki roti|1|180|3|32|5|0|2
+Gongura chicken|1 katori|300|25|7|19|2|2
+Hyderabadi haleem|1 bowl|350|25|25|16|2|4
+@North Indian, Bengali and Gujarati
+Rajma chawal|1 plate|450|15|75|9|3|10
+Dal makhani|1 katori|250|10|25|13|3|6
+Matar paneer|1 katori|260|12|12|18|4|4
+Kadhi pakora|1 katori|220|7|18|13|4|2
+Sarson ka saag|1 katori|130|5|10|8|2|5
+Makki di roti|1|170|3|30|4|0|3
+Chicken korma|1 katori|340|26|9|23|3|1.5
+Rogan josh|1 katori|330|26|7|22|3|2
+Macher jhol (Bengali fish curry)|1 katori|190|18|5|11|2|1
+Luchi|1|110|1.5|13|6|.2|.5
+Gujarati dal|1 katori|130|6|20|3|5|3
+Undhiyu|1 katori|200|5|18|12|4|5
+Khakhra|1|60|2|10|1.5|.3|1.5
+Fafda|50 g|230|5|22|13|0|2
+@Indian sweets
+Milk barfi|1 piece (30 g)|120|3|17|5|15|0
+Kaju katli|1 piece|60|1.5|8|2.5|7|.2
+Soan papdi|1 piece|120|1.5|17|5.5|10|.3
+Mysore pak|1 piece (30 g)|170|1.5|14|12|10|.3
+Peda|1 piece|80|2|13|2.5|12|0
+Rava kesari|1 katori|280|3|40|12|26|1
+Sweet pongal|1 katori|300|5|48|10|25|1
+Adhirasam|1 piece|150|1.5|25|5|12|.5
+Boondi laddu|1|180|2|27|8|18|.5
+Mishti doi|1 small cup|150|4|22|5|20|0
+Sandesh|1 piece|90|3|12|3|11|0
+Chikki (peanut jaggery)|1 piece (25 g)|120|3|14|6|11|1
+@Biscuits and packaged snacks
+Marie biscuit|4 biscuits|120|2|21|3|5|.5
+Cream biscuit|2 biscuits|140|1.5|20|6|9|.4
+Digestive biscuit|2 biscuits|140|2|20|6|4|1.5
+Rusk|2 pieces|110|3|20|2|3|1
+Potato chips|30 g|160|2|15|10|.3|1.2
+Popcorn, plain|3 cups|95|3|19|1|0|3.6
+Popcorn, buttered|3 cups|160|3|19|9|0|3.5
+Instant noodles (Maggi type)|1 packet|350|7|47|14|2|2
+Namkeen sev|30 g|165|4|14|10|0|1.5
+Chocolate bar|1 (40 g)|210|3|24|12|21|1.5
+@Salads, sandwiches and vegan
+Chicken salad|1 bowl|220|25|8|10|4|3
+Greek salad|1 bowl|200|6|10|16|6|3
+Chicken Caesar salad|1 bowl|350|27|12|22|3|3
+Chickpea salad|1 bowl|240|10|35|7|6|9
+Egg sandwich|1|300|13|30|14|4|2
+Paneer sandwich|1|350|14|36|17|5|3
+Grilled cheese sandwich|1|400|15|32|24|4|2
+Veg sandwich|1|250|7|38|8|6|3
+Hummus|2 tbsp|50|2|4|3|0|1.5
+Tofu scramble|1 cup|180|16|5|11|1|2
+Plant-based burger patty|1|250|20|9|15|1|3
+Almond milk, unsweetened|1 glass|40|1|2|3|0|.5
+Oat milk|1 glass|120|3|16|5|7|2
+@International
+Falafel|4 pieces|230|9|22|12|1|4
+Shish tawook|150 g|240|32|4|10|1|.5
+Chicken kabsa|1 plate|650|35|75|20|3|3
+Chicken mandi|1 plate|700|40|80|22|3|3
+Al faham chicken|half chicken|450|45|3|30|1|0
+Khubz (pita bread)|1|165|5.5|33|.7|1|1.3
+Baklava|1 piece|230|3|26|13|14|1
+Sushi roll (California)|6 pieces|250|9|38|7|7|3
+Salmon nigiri|2 pieces|120|8|16|2|3|.5
+Ramen, chicken|1 bowl|480|22|60|15|3|3
+Miso soup|1 bowl|40|3|5|1|1|1
+Chicken teriyaki|150 g|300|28|15|13|12|.5
+Kimchi|100 g|15|1|2.4|.5|1|1.6
+Bibimbap|1 bowl|560|22|85|14|8|6
+Korean fried chicken|4 pieces|480|30|28|27|8|1
+Tteokbokki|1 cup|300|6|65|2|10|2
+Lasagna|1 slice|380|20|30|20|5|2
+Spaghetti bolognese|1 plate|480|25|60|14|9|4
+Risotto|1 cup|350|8|52|12|1|1.5
+Margherita pizza|1 slice|250|10|31|9|3|2
+Mexican rice|1 cup|210|4|40|4|1|1
+Chicken burrito bowl|1 bowl|600|35|70|20|4|10
+Chicken fajita|1 serving|350|28|20|17|5|3
+Meatballs|4 pieces|280|20|10|18|2|1
+Kottu roti (chicken)|1 plate|650|30|75|24|3|4
+Pol sambol|2 tbsp|60|1|4|5|1|1.5
+Lamprais|1 packet|750|30|90|28|4|5
+@Sauces and condiments
+Tomato ketchup|1 tbsp|20|0|5|0|4|0
+Mayonnaise|1 tbsp|95|0|0|10|0|0
+Mint chutney|2 tbsp|15|.5|2|.5|1|1
+Pickle (achar)|1 tsp|15|0|1|1.5|0|0
+Soy sauce|1 tbsp|10|1|1|0|0|0
+Chilli sauce|1 tbsp|10|0|2|0|1|0
+@Millets, aval and traditional grains
+Aval / poha (flattened rice), dry|30 g|104|2|23|.4|0|.5
+Aval upma|1 plate|240|5|40|7|2|2.5
+Aval dosai|1|140|3|27|2.5|.5|1
+Aval puttu|1 cup|180|3|35|3.5|.5|1.5
+Sweet aval (jaggery and coconut)|1 katori|250|4|45|6|18|2
+Ragi / kezhvaragu flour|30 g|98|2.2|22|.4|.1|1.1
+Ragi dosa|1|110|3|20|2|.5|2.5
+Ragi koozh|1 glass|110|3|22|1|0|2.5
+Kambu (pearl millet), raw|50 g|180|5.8|34|2.5|0|1.3
+Kambu koozh|1 glass|120|3|24|1.5|0|2
+Thinai (foxtail millet), cooked|1 cup|190|5.5|37|2|0|3
+Varagu (kodo millet), cooked|1 cup|180|3|38|1|0|3
+Samai (little millet), cooked|1 cup|190|4|38|2|0|3
+Kuthiraivali (barnyard millet), cooked|1 cup|170|5|34|1.5|0|4
+Cholam (sorghum), cooked|1 cup|220|6.5|46|2|1|5
+Red rice, cooked|1 cup|215|5|45|1.5|0|3
+Black rice, cooked|1 cup|220|5|47|1.8|0|3
+Hand-pounded rice, cooked|1 cup|210|4.5|45|1|0|2.5
+Puffed rice (pori)|1 cup (15 g)|60|1|13|.1|0|.3
+Rice flour|30 g|110|2|24|.2|0|.5
+Semiya (vermicelli), cooked|1 cup|220|5|40|4|1|2
+Semiya upma|1 plate|250|5|38|9|2|2.5
+Sabudana (javvarisi), dry|30 g|105|0|26|0|0|0
+Sabudana khichdi|1 plate|350|4|55|13|2|2.5
+Sabudana vada|2 pieces|300|3|40|14|1|1.5
+Maize (corn) flour|30 g|105|2.7|22|1|0|2.3
+Pazhaya sadam (fermented rice)|1 cup|150|3|33|.3|0|1
+Rice kanji|1 cup|90|2|20|.2|0|.3
+Sathu maavu porridge|1 cup|150|5|27|2.5|8|3
+@Traditional pulses
+Kollu (horse gram), raw|50 g|160|11|29|.3|1|2.7
+Green gram (whole moong), raw|50 g|165|12|30|.6|1|8
+Black gram (urad dal), raw|50 g|175|12.5|29.5|.8|1|2.5
+Cowpeas (karamani), raw|50 g|165|12|28|.7|1|5.5
+Mochai (field beans), cooked|1 katori|140|8|22|1|2|6
+Dried green peas (pattani), raw|50 g|170|10|30|.8|3|8
+@Gravies and curries
+Vatha kuzhambu|100 g|90|2|10|4.5|3|1.5|350|0|1.3
+Kara kuzhambu|100 g|85|2|10|4|3|1.5|350|0|1.1
+Puli kuzhambu|100 g|80|1.5|10|4|3|1.5|350|0|1.1
+Mor kuzhambu|100 g|60|2.5|5|3.5|1.5|0.8|350|25|1.9
+Paruppu kuzhambu|100 g|70|3.5|8|2.5|2.4|1.2|350|0|0.7
+Ennai kathirikai kuzhambu|100 g|120|2.5|9|8.5|2.7|1.3|350|0|2.4
+Chicken kuzhambu|100 g|120|10|5|7|1.5|0.8|350|30|2
+Mutton kuzhambu|100 g|140|10|5|9.5|1.5|0.8|350|30|2.7
+Fish kuzhambu|100 g|100|9|5|5|1.5|0.8|350|30|1.4
+Meen kuzhambu|100 g|100|9|5|5|1.5|0.8|350|30|1.4
+Egg kuzhambu|100 g|115|7|5|7.5|1.5|0.8|350|90|2.1
+Chettinad chicken gravy|100 g|135|12|4|8|1.2|0.6|350|30|2.2
+Chettinad mutton gravy|100 g|160|12|4|11|1.2|0.6|350|30|3.1
+Pepper chicken gravy|100 g|130|13|3|7.5|0.9|0.4|350|30|2.1
+Chicken salna|100 g|95|7|5|5.5|1.5|0.8|350|30|1.5
+Mutton salna|100 g|115|8|5|7.5|1.5|0.8|350|30|2.1
+Vegetable kurma|100 g|110|3|9|7|2.7|1.3|350|0|4.9
+White kurma|100 g|120|3|8|8.5|2.4|1.2|350|0|5.9
+Green kurma|100 g|115|3|8|8|2.4|1.2|350|0|5.6
+Butter chicken (gravy)|100 g|150|10|6|10|1.8|0.9|350|30|5.5
+Chicken tikka masala|100 g|140|11|6|8.5|1.8|0.9|350|30|4.7
+Kadai chicken|100 g|135|12|4|8.5|1.2|0.6|350|30|2.4
+Mutton masala|100 g|150|11|4|10.5|1.2|0.6|350|30|2.9
+Rajma masala|100 g|105|5.5|14|3|4.2|2.1|350|0|0.8
+Chole|100 g|120|5.5|16|4|4.8|2.4|350|0|1.1
+Shahi paneer|100 g|200|8|8|15|2.4|1.2|350|25|8.2
+Aloo matar|100 g|90|3|13|3|3.9|1.9|350|0|0.8
+Malai kofta|100 g|210|5|12|15|3.6|1.8|350|25|8.2
+Veg kurma|100 g|110|3|9|7|2.7|1.3|350|0|4.9
+Thai red curry|100 g|110|5|5|8|1.5|0.8|350|0|5.6
+Thai green curry|100 g|115|5|5|8.5|1.5|0.8|350|0|5.9
+Japanese curry|100 g|120|2.5|14|6|4.2|2.1|350|0|1.7
+Korean curry|100 g|100|3|13|4|3.9|1.9|350|0|1.1
+Chinese curry|100 g|95|3|10|5|3|1.5|350|0|1.4
+Malaysian curry|100 g|110|6|5|7|1.5|0.8|350|0|4.9
+Indonesian curry|100 g|130|6|5|10|1.5|0.8|350|0|7
+Burmese curry|100 g|120|10|4|7|1.2|0.6|350|30|2
+Japanese teriyaki sauce|100 g|90|5|15|0|13.5|2.2|3800|0|0
+Korean BBQ sauce|100 g|130|2|28|1|25.2|4.2|1500|0|0.3
+Mexican mole|100 g|150|4|14|9|4.2|2.1|350|0|2.5
+Spanish sauce (romesco)|100 g|120|2|8|9|2.4|1.2|350|0|2.5
+Italian tomato sauce|100 g|50|1.5|8|1.5|2.4|1.2|350|0|0.4
+Alfredo sauce|100 g|190|4|4|17|1.2|0.6|350|25|9.4
+Bolognese sauce|100 g|110|7|6|6|1.8|0.9|350|30|1.7
+Pesto|100 g|460|5|6|47|1.8|0.9|700|25|25.9
+@Chutneys
+Tomato chutney|100 g|70|1.5|9|3.5|2.7|1.8|250|0|1
+Onion chutney|100 g|85|2|12|3.5|3.6|2.4|250|0|1
+Coriander chutney|100 g|70|2.5|6|4|1.8|1.2|250|0|1.1
+Peanut chutney|100 g|280|10|12|22|3.6|2.4|250|0|6.2
+Groundnut chutney|100 g|280|10|12|22|3.6|2.4|250|0|6.2
+Ginger chutney|100 g|110|2|18|3.5|5.4|3.6|250|0|1
+Garlic chutney|100 g|140|4|17|6|5.1|3.4|250|0|1.7
+Red chilli chutney|100 g|120|3|14|6|4.2|2.8|250|0|1.7
+Green chilli chutney|100 g|85|2.5|8|5|2.4|1.6|250|0|1.4
+Pudina chutney|100 g|60|2.5|6|3|1.8|1.2|250|0|0.8
+Curry leaf chutney|100 g|130|4|14|7|4.2|2.8|250|0|2
+Sesame chutney|100 g|330|10|12|28|3.6|2.4|250|0|7.8
+Dal chutney|100 g|190|10|22|7|6.6|4.4|250|0|2
+Mango chutney|100 g|190|0.5|48|0.3|43.2|9.6|250|0|0.1
+Raw mango chutney|100 g|90|1|15|3.5|4.5|3|250|0|1
+Tamarind chutney|100 g|160|1|40|0.5|36|8|250|0|0.1
+Dates and tamarind chutney|100 g|190|1.5|46|0.4|41.4|9.2|250|0|0.1
+Coconut-mint chutney|100 g|150|2|8|12|2.4|1.6|250|0|8.4
+Beetroot chutney|100 g|90|2|13|3.5|3.9|2.6|250|0|1
+Carrot chutney|100 g|90|1.5|12|4|3.6|2.4|250|0|1.1
+Brinjal chutney|100 g|80|2|8|5|2.4|1.6|250|0|1.4
+Ridge gourd chutney|100 g|70|2|7|4|2.1|1.4|250|0|1.1
+Gongura chutney|100 g|95|2.5|9|5.5|2.7|1.8|250|0|1.5
+Amla chutney|100 g|100|1|18|3.5|5.4|3.6|250|0|1
+@Sauces and condiments
+Garlic mayonnaise|100 g|650|1|3|70|0.9|0.3|600|0|19.6
+Green chilli sauce|100 g|40|1|8|0.5|2.4|0.8|1300|0|0.1
+Red chilli sauce|100 g|70|1.5|15|0.5|13.5|1.5|1500|0|0.1
+Szechuan sauce|100 g|130|2|18|6|5.4|1.8|1800|0|1.7
+Schezwan chutney|100 g|190|2|15|14|4.5|1.5|1200|0|3.9
+BBQ sauce|100 g|170|1|40|0.5|36|4|900|0|0.1
+Mustard sauce|100 g|66|4|6|4|1.8|0.6|1100|0|1.1
+Honey mustard|100 g|330|1|28|24|25.2|2.8|600|0|6.7
+Hot sauce|100 g|12|0.5|2|0.1|0.6|0.2|2000|0|0
+Ranch dressing|100 g|430|1|6|45|1.8|0.6|700|0|12.6
+Thousand Island dressing|100 g|380|1|15|35|13.5|1.5|800|0|9.8
+Tartar sauce|100 g|300|1|10|28|3|1|700|0|7.8
+Tahini|100 g|600|17|21|54|6.3|2.1|100|0|15.1
+Guacamole|100 g|150|2|9|13|2.7|0.9|300|0|3.6
+Salsa|100 g|35|1.5|7|0.2|2.1|0.7|600|0|0.1
+Cheese sauce|100 g|210|8|8|16|2.4|0.8|700|25|8.8
+Sweet chilli sauce|100 g|180|0.5|43|0.2|38.7|4.3|1300|0|0.1
+Sriracha|100 g|90|2|19|1|17.1|1.9|2000|0|0.3
+Peri-peri sauce|100 g|110|1.5|12|6|3.6|1.2|1200|0|1.7
+Vinegar (white)|100 g|18|0|0|0|0|0|2|0|0
+Pizza sauce|100 g|55|1.5|9|1.5|2.7|0.9|700|0|0.4
+Gravy sauce (brown)|100 g|60|1|8|3|2.4|0.8|900|0|0.8
+@Pickles
+Lemon pickle|100 g|140|1.5|10|10|3|1.5|3000|0|2.8
+Mango pickle|100 g|180|1.5|12|14|3.6|1.8|3000|0|3.9
+Garlic pickle|100 g|190|3|15|13|4.5|2.2|2800|0|3.6
+Tomato pickle|100 g|150|1.5|9|12|2.7|1.3|2500|0|3.4
+Gongura pickle|100 g|170|2|9|14|2.7|1.3|2800|0|3.9
+Mixed vegetable pickle|100 g|130|1.5|9|9|2.7|1.3|2600|0|2.5
+Chicken pickle|100 g|260|24|4|17|1.2|0.6|2200|70|4.8
+Fish pickle|100 g|240|22|4|15|1.2|0.6|2200|30|4.2
+Prawn pickle|100 g|230|20|4|15|1.2|0.6|2200|30|4.2
+Mutton pickle|100 g|280|24|4|19|1.2|0.6|2200|30|5.3
+Red chilli pickle|100 g|150|2|10|11|3|1.5|2800|0|3.1
+Amla pickle|100 g|120|1|14|7|4.2|2.1|2500|0|2
+Pickled onion|100 g|60|1|12|1|3.6|1.8|900|0|0.3
+@Dips and spreads
+Raita|100 g|55|3|5|2.5|1.5|0.8|250|25|1.4
+Hung curd dip|100 g|100|6|5|6|1.5|0.8|90|25|3.3
+Cheese spread|100 g|300|10|5|27|1.5|0.8|900|25|14.9
+Chocolate spread|100 g|540|6|58|31|52.2|8.7|50|0|8.7
+Peanut butter spread|100 g|590|25|20|50|6|3|400|0|14
+Nutella-style hazelnut spread|100 g|540|6|58|31|52.2|8.7|40|0|8.7
+Jam (fruit)|100 g|250|0.4|65|0.1|58.5|9.8|30|0|0
+Mint yogurt dip|100 g|60|3|5|3|1.5|0.8|250|25|1.7
+Baba ghanoush|100 g|110|2|8|8|2.4|1.2|300|0|2.2
+Cream cheese dip|100 g|260|5|5|25|1.5|0.8|400|25|13.8
+@Variety rice
+White rice, cooked|1 plate (250 g)|325|6.8|71|0.7|3.6|5|450|0|0.2
+Brown rice, cooked|1 plate (250 g)|280|6.5|59|2.3|3|4.1|450|0|0.6
+Mango rice|1 plate (250 g)|400|7|70|10|3.5|4.9|450|0|2.8
+Carrot rice|1 plate (250 g)|380|7|66|9|3.3|4.6|450|0|2.5
+Tamarind rice (puliyodarai)|1 plate (250 g)|420|7|68|13|3.4|4.8|450|0|3.6
+Mint rice|1 plate (250 g)|370|7|64|9|3.2|4.5|450|0|2.5
+Coriander rice|1 plate (250 g)|370|7|64|9|3.2|4.5|450|0|2.5
+Curry leaf rice|1 plate (250 g)|380|7|64|10|3.2|4.5|450|0|2.8
+Garlic rice|1 plate (250 g)|390|7|65|11|3.2|4.6|450|0|3.1
+Ginger rice|1 plate (250 g)|375|7|64|10|3.2|4.5|450|0|2.8
+Pepper rice|1 plate (250 g)|385|7|64|11|3.2|4.5|450|0|3.1
+Sesame rice|1 plate (250 g)|430|10|64|14|3.2|4.5|450|0|3.9
+Pudina rice|1 plate (250 g)|370|7|64|9|3.2|4.5|450|0|2.5
+Beetroot rice|1 plate (250 g)|370|7|66|8|3.3|4.6|450|0|2.2
+Capsicum rice|1 plate (250 g)|370|7|64|9|3.2|4.5|450|0|2.5
+Vegetable rice|1 plate (250 g)|360|8|62|9|3.1|4.3|450|0|2.5
+Corn rice|1 plate (250 g)|380|8|66|9|3.3|4.6|450|0|2.5
+Mushroom rice|1 plate (250 g)|370|9|60|10|3|4.2|450|0|2.8
+Peas rice|1 plate (250 g)|375|10|64|9|3.2|4.5|450|0|2.5
+Spinach rice|1 plate (250 g)|360|9|60|9|3|4.2|450|0|2.5
+Mixed vegetable rice|1 plate (250 g)|360|8|62|9|3.1|4.3|450|0|2.5
+@Fried rice, biryani and pulao
+Chicken Schezwan fried rice|1 plate (300 g)|520|22|66|18|2.6|3.3|800|30|5
+Mixed fried rice|1 plate (300 g)|600|26|70|24|2.8|3.5|800|70|6.7
+Prawn fried rice|1 plate (300 g)|480|22|64|14|2.6|3.2|800|70|3.9
+Fish fried rice|1 plate (300 g)|470|24|62|14|2.5|3.1|800|30|3.9
+Beef fried rice|1 plate (300 g)|540|26|64|20|2.6|3.2|800|30|5.6
+Mutton fried rice|1 plate (300 g)|560|24|64|22|2.6|3.2|800|30|6.2
+Mushroom fried rice|1 plate (300 g)|430|10|66|13|2.6|3.3|800|0|3.6
+Paneer fried rice|1 plate (300 g)|520|17|64|22|2.6|3.2|800|25|12.1
+Corn fried rice|1 plate (300 g)|440|9|70|13|2.8|3.5|800|0|3.6
+Garlic fried rice|1 plate (300 g)|450|9|68|14|2.7|3.4|800|0|3.9
+Thai fried rice|1 plate (300 g)|500|18|68|16|2.7|3.4|800|30|4.5
+Nasi goreng|1 plate (300 g)|520|18|70|18|2.8|3.5|800|90|5
+Chinese fried rice|1 plate (300 g)|470|12|68|15|2.7|3.4|800|90|4.2
+Korean kimchi fried rice|1 plate (300 g)|440|12|68|13|2.7|3.4|800|0|3.6
+Japanese fried rice (yakimeshi)|1 plate (300 g)|450|13|68|13|2.7|3.4|800|90|3.6
+Prawn biryani|1 plate (300 g)|520|24|66|17|2.6|3.3|800|70|4.8
+Mushroom biryani|1 plate (300 g)|470|10|68|16|2.7|3.4|800|0|4.5
+Paneer biryani|1 plate (300 g)|560|18|66|24|2.6|3.3|800|25|13.2
+Ambur biryani|1 plate (300 g)|600|28|70|24|2.8|3.5|800|30|6.7
+Dindigul biryani|1 plate (300 g)|610|28|70|26|2.8|3.5|800|30|7.3
+Hyderabadi biryani|1 plate (300 g)|630|29|72|27|2.9|3.6|800|30|7.6
+Thalassery biryani|1 plate (300 g)|600|27|72|23|2.9|3.6|800|30|6.4
+Kolkata biryani|1 plate (300 g)|560|22|72|20|2.9|3.6|800|90|5.6
+Lucknowi biryani|1 plate (300 g)|580|26|68|22|2.7|3.4|800|30|6.2
+Sindhi biryani|1 plate (300 g)|590|26|68|23|2.7|3.4|800|30|6.4
+Chicken pulao|1 plate (300 g)|480|22|64|15|2.6|3.2|800|30|4.2
+Mutton pulao|1 plate (300 g)|520|22|64|19|2.6|3.2|800|30|5.3
+Vegetable pulao|1 plate (300 g)|380|8|60|11|2.4|3|800|0|3.1
+Peas pulao|1 plate (300 g)|390|10|62|11|2.5|3.1|800|0|3.1
+Kashmiri pulao|1 plate (300 g)|460|9|66|17|59.4|3.3|800|0|4.8
+@Vegetable preparations
+Carrot, boiled or steamed|100 g|41|0.9|10|0.2|4.7|2.8|20|0|0
+Carrot poriyal (stir-fried)|100 g|96|1.3|11|4.7|4.7|2.8|250|0|2.6
+Carrot, deep fried|100 g|156|1.9|13|11.2|4.7|2.8|300|0|2.8
+Potato, boiled or steamed|100 g|77|2|17|0.1|0.8|2.2|20|0|0
+Potato poriyal (stir-fried)|100 g|132|2.4|18|4.6|0.8|2.2|250|0|2.5
+Potato, deep fried|100 g|312|3.4|41|15|0.8|2.2|300|0|2.8
+Tomato, boiled or steamed|100 g|18|0.9|3.9|0.2|2.6|1.2|20|0|0
+Tomato poriyal (stir-fried)|100 g|73|1.3|4.9|4.7|2.6|1.2|250|0|2.6
+Tomato, deep fried|100 g|133|1.9|6.9|11.2|2.6|1.2|300|0|2.8
+Onion, boiled or steamed|100 g|40|1.1|9.3|0.1|4.2|1.7|20|0|0
+Onion poriyal (stir-fried)|100 g|95|1.5|10.3|4.6|4.2|1.7|250|0|2.5
+Onion, deep fried|100 g|155|2.1|12.3|11.1|4.2|1.7|300|0|2.8
+Cabbage, boiled or steamed|100 g|25|1.3|5.8|0.1|3.2|2.5|20|0|0
+Cabbage poriyal (stir-fried)|100 g|80|1.7|6.8|4.6|3.2|2.5|250|0|2.5
+Cabbage, deep fried|100 g|140|2.3|8.8|11.1|3.2|2.5|300|0|2.8
+Cauliflower, boiled or steamed|100 g|25|1.9|5|0.3|1.9|2|20|0|0
+Cauliflower poriyal (stir-fried)|100 g|80|2.3|6|4.8|1.9|2|250|0|2.6
+Cauliflower, deep fried|100 g|140|2.9|8|11.3|1.9|2|300|0|2.8
+Beans, raw|100 g|31|1.8|7|0.2|3.3|2.7|10|0|0
+Beans, boiled or steamed|100 g|31|1.8|7|0.2|3.3|2.7|20|0|0
+Beans poriyal (stir-fried)|100 g|86|2.2|8|4.7|3.3|2.7|250|0|2.6
+Beans, deep fried|100 g|146|2.8|10|11.2|3.3|2.7|300|0|2.8
+Beetroot, boiled or steamed|100 g|43|1.6|9.6|0.2|6.8|2.8|20|0|0
+Beetroot poriyal (stir-fried)|100 g|98|2|10.6|4.7|6.8|2.8|250|0|2.6
+Beetroot, deep fried|100 g|158|2.6|12.6|11.2|6.8|2.8|300|0|2.8
+Spinach, boiled or steamed|100 g|23|2.9|3.6|0.4|0.4|2.2|20|0|0
+Spinach poriyal (stir-fried)|100 g|78|3.3|4.6|4.9|0.4|2.2|250|0|2.6
+Spinach, deep fried|100 g|138|3.9|6.6|11.4|0.4|2.2|300|0|2.9
+Broccoli, boiled or steamed|100 g|34|2.8|6.6|0.4|1.7|2.6|20|0|0
+Broccoli poriyal (stir-fried)|100 g|89|3.2|7.6|4.9|1.7|2.6|250|0|2.6
+Broccoli, deep fried|100 g|149|3.8|9.6|11.4|1.7|2.6|300|0|2.9
+Mushroom, boiled or steamed|100 g|22|3.1|3.3|0.3|2|1|20|0|0
+Mushroom poriyal (stir-fried)|100 g|77|3.5|4.3|4.8|2|1|250|0|2.6
+Mushroom, deep fried|100 g|137|4.1|6.3|11.3|2|1|300|0|2.8
+Brinjal, boiled or steamed|100 g|25|1|5.9|0.2|3.5|3|20|0|0
+Brinjal poriyal (stir-fried)|100 g|80|1.4|6.9|4.7|3.5|3|250|0|2.6
+Brinjal, deep fried|100 g|140|2|8.9|11.2|3.5|3|300|0|2.8
+Ladies finger (okra), raw|100 g|33|1.9|7.5|0.2|1.5|3.2|10|0|0
+Ladies finger (okra), boiled or steamed|100 g|33|1.9|7.5|0.2|1.5|3.2|20|0|0
+Ladies finger (okra) poriyal (stir-fried)|100 g|88|2.3|8.5|4.7|1.5|3.2|250|0|2.6
+Ladies finger (okra), deep fried|100 g|148|2.9|10.5|11.2|1.5|3.2|300|0|2.8
+Bottle gourd, boiled or steamed|100 g|14|0.6|3.4|0.1|2.5|0.5|20|0|0
+Bottle gourd poriyal (stir-fried)|100 g|69|1|4.4|4.6|2.5|0.5|250|0|2.5
+Bottle gourd, deep fried|100 g|129|1.6|6.4|11.1|2.5|0.5|300|0|2.8
+Bitter gourd, boiled or steamed|100 g|17|1|3.7|0.2|1|2.8|20|0|0
+Bitter gourd poriyal (stir-fried)|100 g|72|1.4|4.7|4.7|1|2.8|250|0|2.6
+Bitter gourd, deep fried|100 g|132|2|6.7|11.2|1|2.8|300|0|2.8
+Ridge gourd, boiled or steamed|100 g|20|1.2|4.4|0.2|1.5|0.5|20|0|0
+Ridge gourd poriyal (stir-fried)|100 g|75|1.6|5.4|4.7|1.5|0.5|250|0|2.6
+Ridge gourd, deep fried|100 g|135|2.2|7.4|11.2|1.5|0.5|300|0|2.8
+Pumpkin, boiled or steamed|100 g|26|1|6.5|0.1|2.8|0.5|20|0|0
+Pumpkin poriyal (stir-fried)|100 g|81|1.4|7.5|4.6|2.8|0.5|250|0|2.5
+Pumpkin, deep fried|100 g|141|2|9.5|11.1|2.8|0.5|300|0|2.8
+Green peas, boiled or steamed|100 g|81|5.4|14.5|0.4|5.7|5.7|20|0|0
+Green peas poriyal (stir-fried)|100 g|136|5.8|15.5|4.9|5.7|5.7|250|0|2.6
+Green peas, deep fried|100 g|196|6.4|17.5|11.4|5.7|5.7|300|0|2.9
+Sweet corn, boiled or steamed|100 g|86|3.3|19|1.4|6.3|2|20|0|0
+Sweet corn poriyal (stir-fried)|100 g|141|3.7|20|5.9|6.3|2|250|0|2.9
+Sweet corn, deep fried|100 g|201|4.3|22|12.4|6.3|2|300|0|3.1
+Capsicum, boiled or steamed|100 g|20|0.9|4.6|0.2|2.4|1.7|20|0|0
+Capsicum poriyal (stir-fried)|100 g|75|1.3|5.6|4.7|2.4|1.7|250|0|2.6
+Capsicum, deep fried|100 g|135|1.9|7.6|11.2|2.4|1.7|300|0|2.8
+Carrot kootu|100 g|90|3.5|11|3.5|5|3|200|0|1.1
+Carrot soup|100 g|40|1|7|1|4|1.5|300|0|0.3
+Carrot salad|100 g|55|1|9|2|5|2.5|120|0|0.6
+Carrot juice (100 ml)|100 g|40|0.9|9|0.2|5|0.8|60|0|0.1
+Fried carrot|100 g|120|1|12|8|5|2.5|250|0|2.4
+Beetroot poriyal|100 g|95|2|12|5|7|2.8|250|0|1.5
+Potato curry (aloo sabzi)|100 g|100|2|14|4.5|1.5|2|300|0|1.3
+Tomato soup|100 g|35|1|7|0.8|4.5|1|380|0|0.2`;
+var FOODS=[],cat0="";DB.split("\n").forEach(function(l){l=l.trim();if(!l)return;if(l[0]==="@"){cat0=l.slice(1);return}var a=l.split("|");FOODS.push([a[0],a[1],+a[2],+a[3],+a[4],+a[5],+a[6],+a[7],cat0,a[8]===undefined?undefined:+a[8],a[9]===undefined?undefined:+a[9],a[10]===undefined?undefined:+a[10]])});
+var cats=[];FOODS.forEach(function(f){if(cats.indexOf(f[8])<0)cats.push(f[8])});cats.forEach(function(c){var o=document.createElement("option");o.value=o.textContent=c;$("cat").appendChild(o)});
+function tg(){var p=S.p;if(!(+p.tw))return'';var d=p.w-p.tw,s='<br><b>Target weight</b><br>'+(d>0?'Lose '+r1(d)+' kg':d<0?'Gain '+r1(-d)+' kg':'You are at your target')+' (goal '+p.tw+' kg)';if(p.td&&d!==0){var n=Math.round((new Date(p.td)-new Date())/864e5);if(n>0){var wk=Math.abs(d)/(n/7);s+='<br>By '+p.td+': '+r1(wk)+' kg per week, about '+Math.round(wk*1100)+' kcal per day '+(d>0?'deficit':'surplus')+(wk>1?' (too fast, aim for 0.25 to 0.75 kg per week)':'')}else s+='<br>Choose a future date for a pace estimate'}return s}
+function CALC(){var p=S.p,b=10*p.w+6.25*p.h-5*p.age+(p.sex==="Male"?5:-161),m=Math.round(b*p.act);return{b:Math.round(b),m:m,l:m-450,g:m+300,p1:Math.round(1.6*p.w),p2:Math.round(2.2*p.w)}}
+var MP=[["Breakfast",.25,.22,["n:Masala omelette (3 eggs) + 2 chapati + 1 banana","n:2 egg dosa + 1 katori sambar + 2 egg whites","v:Oats (50 g) in milk + 1 scoop whey + 1 banana","v:Paneer bhurji (100 g) + 2 chapati + 1 glass milk","v:3 idli + sambar + 1 bowl curd + 10 almonds"]],
+["Lunch",.3,.28,["n:1.5 cups rice + chicken curry (150 g) + dal + salad","n:2 chapati + fish curry (150 g) + veg sabzi + curd","v:1.5 cups rice + paneer curry (100 g) + dal + salad","v:Rajma or chole 1.5 katori + 1 cup rice + curd + salad"]],
+["Snack",.08,.08,["n:2 boiled eggs + tea without sugar","v:Sprouts chaat 1 bowl + buttermilk","v:1 bowl curd + 20 g peanuts","v:Roasted chana 40 g + 1 fruit"]],
+["Dinner",.25,.25,["n:2 chapati + tandoori chicken (150 g) + salad","n:Fish curry (150 g) + 1 cup rice + sabzi","v:Paneer tikka (100 g) + 2 chapati + sauteed veg","v:Soya chunk curry (40 g dry) + 2 chapati + curd","v:Dal 1.5 katori + 2 chapati + sabzi + 1 glass milk"]],
+["Pre-workout (30 to 60 min before)",.05,.02,["v:1 banana + 1 tbsp peanut butter","v:2 dates + black coffee","v:2 idli + chutney"]],
+["Post-workout (within 1 to 2 hours)",.07,.15,["v:1 scoop whey + 1 banana + water or milk","n:4 egg whites + 1 whole egg + 1 chapati","n:Chicken breast (120 g) + 1 cup rice","v:Paneer or tofu (100 g) + 2 chapati"]]];
+function extra(){
+ var c=CALC(),t=T(),vo=$("dt").value==="v";
+ $("calc").innerHTML="<b>Your numbers</b><br>Resting burn (BMR): "+c.b+" kcal<br>Maintenance: "+c.m+" kcal<br>Weight loss: "+c.l+" kcal (about 0.4 kg per week)<br>Weight gain: "+c.g+" kcal (about 0.25 kg per week)<br>Protein: "+c.p1+" to "+c.p2+" g per day"+tg();
+ var h="";MP.forEach(function(m){var o=m[3].filter(function(x){return !vo||x[0]==="v"});
+  h+='<div class="mh">'+m[0]+'<span>~'+Math.round(t.kc*m[1])+' kcal, ~'+Math.round(t.p*m[2])+' g protein</span></div><ul>'+o.map(function(x){return "<li><div>"+x.slice(2)+"</div></li>"}).join("")+"</ul>"});
+ $("plan").innerHTML=h+'<div class="note">Ideas are a starting point. Change portions to match the kcal and protein shown for each meal.</div>';
+}
+$("cat").addEventListener("change",search);$("dt").addEventListener("change",extra);
+var S={p:{sex:"Male",age:26,h:170,w:71,act:1.55,goal:-450,tw:65,td:'',ok:'',op:'',oc:'',of:'',os:'',ob:'',ow:''},days:{},custom:[],wat:{}},day=new Date(),sel=null;
+S.wl={};S.fav=[];S.ex={};S.fast=null;S.fl=null;S.th="";
+var AKEY=KEY+"-auto",auto=true,dirty=false,lastSaved=0;
+try{auto=localStorage.getItem(AKEY)!=="0"}catch(e){}
+function applyData(o){if(o&&o.p){S.p=Object.assign(S.p,o.p);S.days=o.days||{};S.custom=o.custom||[];S.wat=o.wat||{};S.wl=o.wl||{};S.fav=o.fav||[];S.ex=o.ex||{};S.fast=o.fast||null;S.fl=o.fl||null;S.th=o.th||"";S.ts=o.ts||0;return true}return false}
+var hadLocal=false;
+try{var raw=localStorage.getItem(KEY);if(raw){hadLocal=applyData(JSON.parse(raw));lastSaved=S.ts||0}}catch(e){}
+/* second copy in IndexedDB (survives when localStorage is cleared) */
+function idb(cb){try{var r=indexedDB.open("gym-macro-db",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function idbPut(str){idb(function(db){if(!db)return;try{db.transaction("kv","readwrite").objectStore("kv").put(str,KEY)}catch(e){}})}
+function idbGet(cb){idb(function(db){if(!db)return cb(null);try{var q=db.transaction("kv","readonly").objectStore("kv").get(KEY);q.onsuccess=function(){cb(q.result||null)};q.onerror=function(){cb(null)}}catch(e){cb(null)}})}
+function persist(){S.ts=Date.now();var str=JSON.stringify(S);try{localStorage.setItem(KEY,str)}catch(e){}idbPut(str);lastSaved=S.ts;dirty=false;status()}
+function save(){if(auto){persist()}else{dirty=true;status()}}
+function status(){var el=document.getElementById("svs");if(!el)return;
+  var t=lastSaved?new Date(lastSaved).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"never";
+  el.className=dirty?"un":"";el.textContent=(dirty?"Unsaved changes. Tap Save now. ":"Saved. ")+"Last saved: "+t+(auto?" (auto-save on)":" (auto-save off)")}
+function $(i){return document.getElementById(i)}
+function k(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function r1(x){return Math.round(x*10)/10}
+function T(){var p=S.p,bmr=10*p.w+6.25*p.h-5*p.age+(p.sex==="Male"?5:-161),kc=Math.round(bmr*p.act+(+p.goal)),pr=Math.round(1.8*p.w),ft=Math.round(kc*.25/9),cb=Math.max(0,Math.round((kc-pr*4-ft*9)/4));function n(v,a){return +v>0?+v:a}var K=n(p.ok,kc),P=n(p.op,pr),F=n(p.of,Math.round(K*.25/9)),C=n(p.oc,Math.max(0,Math.round((K-P*4-F*9)/4)));return{kc:K,p:P,c:C,f:F,s:n(p.os,Math.round(K*.1/4)),fb:n(p.ob,Math.round(K/1000*14)),w:n(p.ow,Math.round(p.w*.04*10)/10)}}
+function render(){
+  var t=T();t.kc+=burn();var items=S.days[k(day)]||[],e={kc:0,p:0,c:0,f:0,s:0,fb:0};
+  items.forEach(function(x){e.kc+=x.kc;e.p+=x.p;e.c+=x.c;e.f+=x.f;e.s+=x.s||0;e.fb+=x.fb||0});
+  $("dl").textContent=k(day)===k(new Date())?"Today":day.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
+  $("tot").textContent=Math.round(e.kc).toLocaleString();
+  var d=t.kc-e.kc,st=$("st");st.className="st"+(d<0?" over":"");
+  st.textContent=d>=0?Math.round(d)+" kcal left of "+t.kc:Math.round(-d)+" kcal over your target of "+t.kc;
+  function bar(id,v,tg,col){var b=$(id);b.style.width=Math.min(100,tg?v/tg*100:0)+"%";b.style.background=v>tg?"var(--ov)":col}
+  bar("kf",e.kc,t.kc,"var(--ac)");bar("pf",e.p,t.p,"var(--pro)");bar("cf",e.c,t.c,"var(--car)");bar("ff",e.f,t.f,"var(--fat)");
+  $("pt").textContent=r1(e.p)+" / "+t.p+" g";$("ct").textContent=r1(e.c)+" / "+t.c+" g";$("ft").textContent=r1(e.f)+" / "+t.f+" g";$('sgt').textContent=r1(e.s)+' / '+t.s+' g';bar('sgf',e.s,t.s,'var(--car)');$('fbt').textContent=r1(e.fb)+' / '+t.fb+' g';var fw=$('fbf');fw.style.width=Math.min(100,e.fb/t.fb*100)+'%';fw.style.background='var(--pro)';var wm=S.wat[k(day)]||0;$('wtt').textContent=(Math.round(wm/10)/100)+' / '+t.w+' L';$('wtf').style.width=Math.min(100,wm/(t.w*1000)*100)+'%';
+  var h="";
+  if(!items.length)h='<p class="em">Nothing logged yet. Search a food above to add your first meal.</p>';
+  MEALS.forEach(function(m){
+    var g=[];items.forEach(function(x,i){if(x.m===m)g.push([x,i])});if(!g.length)return;
+    var s=g.reduce(function(a,y){return a+y[0].kc},0);
+    h+='<div class="mh">'+m+'<span>'+Math.round(s)+' kcal · P '+r1(g.reduce(function(a,y){return a+y[0].p},0))+' g'+(MR[m]?' · goal ~'+Math.round(t.kc*MR[m]):'')+'</span></div><ul>'+g.map(function(y){var x=y[0];
+      return '<li><div>'+esc(x.n)+' <span class="em">× '+x.q+'</span><small>'+Math.round(x.kc)+' kcal · P '+r1(x.p)+' g · C '+r1(x.c)+' g · F '+r1(x.f)+' g</small></div><button data-i="'+y[1]+'" aria-label="Remove '+esc(x.n)+'">×</button></li>'}).join("")+'</ul>';
+  });
+  $("log").innerHTML=h;extra();more();exUi();
+}
+function fill(){var p=S.p;$("sx").value=p.sex;$("ag").value=p.age;$("ht").value=p.h;$("wt").value=p.w;$("ac").value=String(p.act);$("gl").value=String(p.goal);['tw','td','ok','op','oc','of','os','ob','ow'].forEach(function(i){$(i).value=p[i]||''});
+  var t=T();$("tn").textContent="Daily targets: "+t.kc+" kcal, protein "+t.p+" g, carbs "+t.c+" g, fat "+t.f+" g, sugar "+t.s+" g, fiber "+t.fb+" g, water "+t.w+" L."}
+function search(){
+  var q=$("q").value.trim().toLowerCase(),box=$("res");
+  var cv=$("cat").value;if(!q&&!cv){quick(box);return}
+  var all=S.custom.concat(FOODS).filter(function(f){return q.split(" ").every(function(w){return f[0].toLowerCase().indexOf(w)>-1})&&(!cv||f[8]===cv)}).slice(0,60);
+  box.innerHTML=all.length?all.map(function(f,i){return '<button data-n="'+esc(f[0])+'">'+esc(f[0])+'<span>'+esc(f[1])+' · '+f[2]+' kcal</span></button>'}).join(""):'<div class="em">No match. Use Add a custom food below.</div>';
+}
+$("q").addEventListener("input",search);
+$("res").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var n=b.getAttribute("data-n");
+  sel=S.custom.concat(FOODS).filter(function(f){return f[0]===n})[0];if(!sel)return;
+  $("selt").textContent=sel[0]+" · 1 serving = "+sel[1]+": "+sel[2]+" kcal, P "+sel[3]+" g, C "+sel[4]+" g, F "+sel[5]+" g, sugar "+(sel[6]||0)+" g, fiber "+(sel[7]||0)+" g"+(sel[9]===undefined?"":", sodium "+sel[9]+" mg, cholesterol "+sel[10]+" mg, saturated fat "+sel[11]+" g");
+  chips(sel);favUp();$("pick").hidden=false;$("res").innerHTML="";$("qty").value=1;$("qty").focus();
+});
+
+var PC={"Gravies and curries":1,"Chutneys":1,"Sauces and condiments":1,"Pickles":1,"Dips and spreads":1},PO=[["1 tbsp",.15],["2 tbsp",.3],["50 g",.5],["100 g",1],["150 g",1.5],["1 bowl",1.5]];
+function chips(f){var b=$("pch");b.innerHTML="";if(!(PC[f[8]]&&f[1]==="100 g")){b.hidden=true;return}b.hidden=false;
+ PO.forEach(function(o){var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=o[0];x.onclick=function(){$("qty").value=o[1]};b.appendChild(x)})}
+function log(f,q,m){
+  var key=k(day);(S.days[key]=S.days[key]||[]).push({n:f[0],q:q,m:m,kc:f[2]*q,p:f[3]*q,c:f[4]*q,f:f[5]*q,s:(f[6]||0)*q,fb:(f[7]||0)*q});save();render();
+}
+$("addSel").onclick=function(){var q=parseFloat($("qty").value);if(!sel||!(q>0))return;log(sel,q,$("meal").value);sel=null;$("pick").hidden=true;$("q").value="";search()};
+$("addCus").onclick=function(){
+  var n=$("cn").value.trim(),v=["ck","cp","cc","cf2"].map(function(i){return parseFloat($(i).value)||0});
+  if(!n){$("cn").focus();return}if(!v[0]&&(v[1]||v[2]||v[3]))v[0]=Math.round(v[1]*4+v[2]*4+v[3]*9);
+  var f=[n,"1 serving",v[0],v[1],v[2],v[3]];S.custom.unshift(f);log(f,1,$("meal").value);
+  ["cn","ck","cp","cc","cf2"].forEach(function(i){$(i).value=""});
+};
+$("log").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;S.days[k(day)].splice(+i,1);save();render()});
+function prof(){var p=S.p,a=+$("ag").value,h=+$("ht").value,w=+$("wt").value;
+  if(a>=14&&h>=120&&w>=30){p.sex=$("sx").value;p.age=a;p.h=h;p.w=w;p.act=+$("ac").value;p.goal=+$("gl").value;['tw','td','ok','op','oc','of','os','ob','ow'].forEach(function(i){p[i]=$(i).value});save()}fill();render()}
+["sx","ag","ht","wt","ac","gl","tw","td","ok","op","oc","of","os","ob","ow"].forEach(function(i){$(i).addEventListener("change",prof)});
+$("wp").onclick=function(){var q=k(day);S.wat[q]=(S.wat[q]||0)+250;save();render()};$("wm").onclick=function(){var q=k(day);S.wat[q]=Math.max(0,(S.wat[q]||0)-250);save();render()};
+$("prev").onclick=function(){day.setDate(day.getDate()-1);render()};
+$("next").onclick=function(){day.setDate(day.getDate()+1);render()};
+$("reset").onclick=function(){if(confirm("Delete all your logged food and settings on this device?")){try{localStorage.removeItem(KEY)}catch(e){}idb(function(db){try{db&&db.transaction("kv","readwrite").objectStore("kv").delete(KEY)}catch(e){}setTimeout(function(){location.reload()},150)})}};
+(function(){var h=new Date().getHours();$("meal").selectedIndex=h<11?0:h<16?1:h<21?2:3})();
+
+var MR={Breakfast:.25,Lunch:.3,Dinner:.25,Snack:.08};
+function foodByName(n){return S.custom.concat(FOODS).filter(function(f){return f[0]===n})[0]}
+function quick(box){var names=S.fav.slice(),ks=Object.keys(S.days).sort().reverse();
+ ks.forEach(function(d){S.days[d].slice().reverse().forEach(function(x){if(names.indexOf(x.n)<0&&names.length<S.fav.length+10)names.push(x.n)})});
+ var fl=names.map(foodByName).filter(Boolean);
+ box.innerHTML=fl.length?'<div class="em" style="margin:4px 0">Favourites and recent</div>'+fl.map(function(f){return '<button data-n="'+esc(f[0])+'">'+(S.fav.indexOf(f[0])>-1?'★ ':'')+esc(f[0])+'<span>'+esc(f[1])+' · '+f[2]+' kcal</span></button>'}).join(""):""}
+function favUp(){if(sel)$("favb").textContent=S.fav.indexOf(sel[0])>-1?"★ Favourite (tap to remove)":"☆ Add to favourites"}
+$("favb").onclick=function(){if(!sel)return;var i=S.fav.indexOf(sel[0]);if(i>-1)S.fav.splice(i,1);else S.fav.push(sel[0]);save();favUp()};
+function lastDays(n){var a=[];for(var i=n-1;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);a.push(d)}return a}
+function sumDay(d,key){return (S.days[k(d)]||[]).reduce(function(a,x){return a+(x[key]||0)},0)}
+function svgEl(id,h){$(id).innerHTML=h}
+function barChart(id,ds,key,target){var n=ds.length,W=320,H=130,pb=16,pt=12,ph=H-pb-pt,vals=ds.map(function(d){return sumDay(d,key)}),mx=Math.max(target*1.15,Math.max.apply(null,vals),1),bw=(W-8)/n,h="";
+ vals.forEach(function(v,i){var bh=v/mx*ph,x=4+i*bw+bw*.15;h+='<rect x="'+x.toFixed(1)+'" y="'+(pt+ph-bh).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" style="fill:'+(v>target?'var(--ov)':'var(--ac)')+'"/>';
+  if(n<=7&&v>0)h+='<text x="'+(x+bw*.35).toFixed(1)+'" y="'+(pt+ph-bh-2).toFixed(1)+'" text-anchor="middle" style="font-size:9px;fill:var(--mu)">'+Math.round(v)+'</text>';
+  if(n<=7||i%5===0||i===n-1)h+='<text x="'+(x+bw*.35).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" style="font-size:9px;fill:var(--mu)">'+ds[i].getDate()+'</text>'});
+ var ty=pt+ph-target/mx*ph;h+='<line x1="0" x2="'+W+'" y1="'+ty.toFixed(1)+'" y2="'+ty.toFixed(1)+'" stroke-dasharray="4 3" style="stroke:var(--mu)"/>';svgEl(id,h)}
+function wChart(){var ks=Object.keys(S.wl).sort().slice(-60),el=$("c3");if(ks.length<2){el.innerHTML='<text x="160" y="65" text-anchor="middle" style="font-size:11px;fill:var(--mu)">Log your weight on 2 or more days to see the chart</text>';return}
+ var v=ks.map(function(d){return +S.wl[d]}),tw=+S.p.tw||0,all=tw?v.concat([tw]):v,lo=Math.min.apply(null,all)-1,hi=Math.max.apply(null,all)+1,W=320,H=130,pl=28,pr=6,pt=10,pb=14;
+ function X(i){return pl+i*(W-pl-pr)/(ks.length-1)}function Y(x){return pt+(hi-x)/(hi-lo)*(H-pt-pb)}
+ var h='<polyline fill="none" stroke-width="2" points="'+v.map(function(x,i){return X(i).toFixed(1)+','+Y(x).toFixed(1)}).join(" ")+'" style="stroke:var(--ac)"/>';
+ v.forEach(function(x,i){h+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x).toFixed(1)+'" r="2.5" style="fill:var(--ac)"/>'});
+ if(tw)h+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(tw).toFixed(1)+'" y2="'+Y(tw).toFixed(1)+'" stroke-dasharray="4 3" style="stroke:var(--car)"/><text x="2" y="'+(Y(tw)+3).toFixed(1)+'" style="font-size:9px;fill:var(--car)">'+tw+'</text>';
+ h+='<text x="2" y="'+(pt+8)+'" style="font-size:9px;fill:var(--mu)">'+r1(hi)+'</text><text x="2" y="'+(H-pb)+'" style="font-size:9px;fill:var(--mu)">'+r1(lo)+'</text><text x="'+pl+'" y="'+(H-2)+'" style="font-size:9px;fill:var(--mu)">'+ks[0].slice(5)+'</text><text x="'+(W-pr)+'" y="'+(H-2)+'" text-anchor="end" style="font-size:9px;fill:var(--mu)">'+ks[ks.length-1].slice(5)+'</text>';el.innerHTML=h}
+function more(){var t=T(),n=+$("pr").value,ds=lastDays(n);barChart("c1",ds,"kc",t.kc);barChart("c2",ds,"p",t.p);wChart();
+ var w7=lastDays(7),lg=0,hit=0,tk=0;w7.forEach(function(d){var c=sumDay(d,"kc");if(c>0){lg++;tk+=c;if(sumDay(d,"p")>=t.p)hit++}});
+ var st=0,d=new Date();if(!(S.days[k(d)]||[]).length)d.setDate(d.getDate()-1);while((S.days[k(d)]||[]).length){st++;d.setDate(d.getDate()-1)}
+ $("sm").textContent="Streak: "+st+" day"+(st===1?"":"s")+" logged in a row. Last 7 days: logged "+lg+", average "+(lg?Math.round(tk/lg):0)+" kcal, protein goal hit "+hit+" time"+(hit===1?"":"s")+".";
+ var ks=Object.keys(S.wl).sort(),ws=$("ws");if(ks.length){var f0=+S.wl[ks[0]],l0=+S.wl[ks[ks.length-1]],df=l0-f0;ws.textContent="Latest "+r1(l0)+" kg ("+ks[ks.length-1]+"). "+(ks.length>1?"Change since first entry: "+(df>0?"+":"")+r1(df)+" kg. ":"")+(+S.p.tw?"Target "+S.p.tw+" kg.":"")}else ws.textContent="No weight logged yet."}
+$("pr").onchange=more;
+$("wb").onclick=function(){var v=parseFloat($("wi").value);if(!(v>=30&&v<=250)){$("wi").focus();return}S.wl[k(day)]=v;if(k(day)===k(new Date())){S.p.w=v}save();$("wi").value="";fill();render()};
+$("shr").onclick=function(){var t=T();t.kc+=burn();var e={kc:0,p:0,c:0,f:0,s:0,fb:0};(S.days[k(day)]||[]).forEach(function(x){e.kc+=x.kc;e.p+=x.p;e.c+=x.c;e.f+=x.f;e.s+=x.s||0;e.fb+=x.fb||0});
+ var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;var g=cv.getContext("2d");g.fillStyle="#f3f6ef";g.fillRect(0,0,1080,1350);g.fillStyle="#2f7d4f";g.fillRect(0,0,1080,16);
+ g.fillStyle="#1d2a22";g.font="700 54px sans-serif";g.fillText("My Food and Calorie Tracker",70,130);g.fillStyle="#66756b";g.font="38px sans-serif";g.fillText(day.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}),70,190);
+ g.fillStyle="#2f7d4f";g.font="800 200px sans-serif";g.fillText(Math.round(e.kc).toLocaleString(),70,420);g.fillStyle="#66756b";g.font="40px sans-serif";g.fillText("kcal eaten of "+t.kc+" target",70,485);
+ var wm=(S.wat[k(day)]||0)/1000,rows=[["Protein",e.p,t.p,"g","#2f7d4f"],["Carbs",e.c,t.c,"g","#d98a1c"],["Fat",e.f,t.f,"g","#3a7bc8"],["Sugar",e.s,t.s,"g","#d98a1c"],["Fiber",e.fb,t.fb,"g","#2f7d4f"],["Water",wm,t.w,"L","#3a7bc8"]];
+ rows.forEach(function(r,i){var y=570+i*120;g.fillStyle="#1d2a22";g.font="600 38px sans-serif";g.fillText(r[0],70,y);g.textAlign="right";g.fillStyle="#66756b";g.font="36px sans-serif";g.fillText(r1(r[1])+" / "+r[2]+" "+r[3],1010,y);g.textAlign="left";
+  g.fillStyle="#e4ebdf";g.fillRect(70,y+18,940,24);g.fillStyle=r[1]>r[2]?"#c2452d":r[4];g.fillRect(70,y+18,940*Math.min(1,r[2]?r[1]/r[2]:0),24)});
+ g.fillStyle="#66756b";g.font="32px sans-serif";g.fillText("Tracked with My Food and Calorie Tracker",70,1290);
+ cv.toBlob(function(b){if(!b)return;var name="food-summary-"+k(day)+".png";
+  try{var f=new File([b],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"My day"}).catch(function(){});return}}catch(e){}
+  try{window.claude.use("downloads").then(function(d){if(d)d.save({filename:name,data:b}).catch(function(){})}).catch(function(){})}catch(e){}})};
+
+function burn(){return (S.ex[k(day)]||[]).reduce(function(a,x){return a+x.kc},0)}
+function exUi(){var l=S.ex[k(day)]||[];$("exl").innerHTML=l.length?"<ul>"+l.map(function(x,i){return "<li><div>"+esc(x.n)+"<small>"+Math.round(x.kc)+" kcal burned</small></div><button data-x=\""+i+"\" aria-label=\"Remove\">×</button></li>"}).join("")+"</ul>":""}
+$("exs").onchange=function(){var v=this.value.split("|")[0];$("exk").value=v};$("exk").value=$("exs").value.split("|")[0];
+$("exb").onclick=function(){var kc=parseFloat($("exk").value),n=$("exs").value.split("|")[1];if(!(kc>0)){$("exk").focus();return}(S.ex[k(day)]=S.ex[k(day)]||[]).push({n:n,kc:kc});save();render()};
+$("exl").addEventListener("click",function(e){var i=e.target.getAttribute("data-x");if(i===null)return;S.ex[k(day)].splice(+i,1);save();render()});
+$("cpy").onclick=function(){var d=new Date(day);d.setDate(d.getDate()-1);var src=S.days[k(d)]||[];if(!src.length){alert("No food was logged on the previous day.");return}
+ var cur=S.days[k(day)]||[];if(cur.length&&!confirm("Add the previous day's "+src.length+" foods to this day?"))return;
+ S.days[k(day)]=cur.concat(src.map(function(x){return Object.assign({},x)}));save();render()};
+function fh(ms){var m=Math.floor(ms/6e4);return Math.floor(m/60)+"h "+("0"+m%60).slice(-2)+"m"}
+function fastUi(){var f=S.fast,b=$("fb"),bar=$("ff2"),t=$("ft2");if(f){b.textContent="End fast";var el=Date.now()-f.s,g=f.g*36e5;bar.style.width=Math.min(100,el/g*100)+"%";t.textContent="Fasting for "+fh(el)+" of "+f.g+" h"+(el>=g?". Goal reached!":". "+fh(g-el)+" to go.")}else{b.textContent="Start fast";bar.style.width="0";t.textContent=S.fl?"Last fast: "+fh(S.fl.ms)+" ("+(S.fl.ok?"goal reached":"goal not reached")+")":"No fast running."}}
+$("fb").onclick=function(){if(S.fast){var el=Date.now()-S.fast.s;S.fl={ms:el,ok:el>=S.fast.g*36e5};S.fast=null}else{S.fast={s:Date.now(),g:+$("fg").value}}save();fastUi()};
+$("fg").onchange=function(){if(S.fast){S.fast.g=+$("fg").value;save()}fastUi()};
+setInterval(fastUi,30000);
+function applyTheme(){var r=document.documentElement;if(S.th)r.setAttribute("data-theme",S.th);else r.removeAttribute("data-theme");$("th").value=S.th||""}
+$("th").onchange=function(){S.th=this.value;save();applyTheme()};
+function sendFile(name,data,type){var b=new Blob([data],{type:type});
+ try{var f=new File([b],name,{type:type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return}}catch(e){}
+ try{window.claude.use("downloads").then(function(d){if(d)d.save({filename:name,data:b}).catch(function(){})}).catch(function(){})}catch(e){}}
+$("csv").onclick=function(){function q(x){return '"'+String(x).replace(/"/g,'""')+'"'}
+ var r=["date,meal,food,servings,kcal,protein_g,carbs_g,fat_g,sugar_g,fiber_g"];Object.keys(S.days).sort().forEach(function(d){S.days[d].forEach(function(x){r.push([d,x.m,q(x.n),x.q,r1(x.kc),r1(x.p),r1(x.c),r1(x.f),r1(x.s||0),r1(x.fb||0)].join(","))})});
+ r.push("");r.push("date,weight_kg");Object.keys(S.wl).sort().forEach(function(d){r.push(d+","+S.wl[d])});
+ r.push("");r.push("date,exercise,kcal_burned");Object.keys(S.ex).sort().forEach(function(d){S.ex[d].forEach(function(x){r.push(d+","+q(x.n)+","+Math.round(x.kc))})});
+ sendFile("food-log-"+k(new Date())+".csv",r.join("\n"),"text/csv")};
+applyTheme();fastUi();
+fill();render();search();
+$("svb").onclick=function(){persist()};
+$("auto").checked=auto;
+$("auto").onchange=function(){auto=this.checked;try{localStorage.setItem(AKEY,auto?"1":"0")}catch(e){}if(auto&&dirty)persist();else status()};
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&auto)persist()});
+window.addEventListener("pagehide",function(){if(auto)persist()});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+/* if localStorage was empty/older, recover from IndexedDB */
+idbGet(function(str){if(!str)return;try{var o=JSON.parse(str);if(o&&o.p&&(!hadLocal||(o.ts||0)>(S.ts||0))){applyData(o);lastSaved=S.ts;try{localStorage.setItem(KEY,str)}catch(e){}applyTheme();fastUi();fill();render()}}catch(e){}status()});
+status();
+/* backup file */
+function bkStr(){return JSON.stringify(S,null,1)}
+$("bk").onclick=function(){var name="calorie-tracker-backup-"+k(new Date())+".json",str=bkStr();
+  try{var f=new File([str],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Calorie tracker backup"}).catch(function(){});return}}catch(e){}
+  try{window.claude.use("downloads").then(function(d){if(d)d.save({filename:name,data:str}).catch(function(){});else alert("Backup download is not available here. Open the app in your browser and try again.")}).catch(function(){})}catch(e){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([str],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}};
+$("rs").onclick=function(){$("rsf").click()};
+$("rsf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.p)throw 0;if(!confirm("Replace the data on this device with this backup?"))return;applyData(o);persist();applyTheme();fastUi();fill();render();alert("Backup restored.")}catch(e){alert("This file is not a valid backup.")}};r.readAsText(f);this.value=""};
+
+</script>
+</body>
+</html>
